@@ -8,7 +8,7 @@ if target.exists():
     target.unlink()
 with sqlite3.connect(target) as conn:
     conn.execute("PRAGMA foreign_keys=ON")
-    for name in ("01_schema.sql", "02_setup.sql", "03_fuenf_geschaeftsvorfaelle.sql"):
+    for name in ("01_schema.sql", "02_setup.sql", "03_five_transactions.sql"):
         conn.executescript((folder / name).read_text(encoding="utf-8"))
     integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
     fk_errors = conn.execute("PRAGMA foreign_key_check").fetchall()

@@ -62,6 +62,11 @@ The processes are modelled using EPC notation introduced in the course.
 
 ## 4. Data Model
 
+- [ER overview](diagrams/ER_model.png)
+- [Detailed SQLite ER diagram (zoomable SVG)](diagrams/ER_model_detailed.svg) · [Editable Graphviz source](diagrams/ER_model_detailed.dot)
+
+The detailed model shows all 14 tables, 69 columns and 19 foreign keys. Each FK row gives its cardinalities in both directions: child to parent, then parent to child. The two warehouse location roles (origin and destination) are separate references. A sale line or disposal record can link to at most one outbound movement through unique indexes. For reuse, a matching handed-over sale and a nonblank evidence reference are required. See the [SQLite schema](database/01_schema.sql) for the conditional checks and triggers.
+
 The database is based on an ER model containing **14 entities**, covering:
 
 - Buildings and dismantling projects

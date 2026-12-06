@@ -90,6 +90,17 @@ The implementation includes:
 - SQL views for inventory and availability calculations
 - Five fictional business transactions
 
+### Business rules at booking
+
+| Process | SQLite check | Operational responsibility |
+|---|---|---|
+| Clearance and reservation | Latest recorded inspection date, then highest inspection ID. Reservation, sale and customer outbound movement require a suitable, uncontaminated result. | Quality assurance assesses and records the result. Sales agrees dates and follows up on affected reservations. |
+| Partial receipt | A first receipt switches new commitments from cleared expected quantity to cleared physical stock. Existing reservations stay open. The availability view shows free quantity and the uncovered reserved quantity independently. | Warehouse books the accepted quantity. Sales agrees a partial delivery, a later delivery or cancellation with the customer. |
+| Individually tracked item | Reservation, sale, movement and disposition quantities must equal exactly one. | Warehouse identifies the specific component by its material ID. |
+| Confirmed reuse | A nonblank evidence reference and a matching handed-over sale are required. Cumulative reuse cannot exceed the dispatched quantity. | Project coordination verifies the evidence and destination. |
+
+The fixture tests these booking paths and the five demo transactions. It assumes the transaction scripts record sale and dispatch together. Arbitrary retrospective edits to earlier booked transactions are outside the prototype workflow.
+
 ### Database Files
 
 | File | Description |

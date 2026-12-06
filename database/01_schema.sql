@@ -90,7 +90,13 @@ CREATE TABLE verwertung (
   menge REAL NOT NULL CHECK(menge > 0),
   ziel TEXT NOT NULL,
   nachweis TEXT,
-  CHECK (art <> 'ENTSORGUNG' OR verk_position_id IS NULL)
+  CONSTRAINT verwertung_entsorgung_ohne_verkauf
+    CHECK (art <> 'ENTSORGUNG' OR verk_position_id IS NULL),
+  CONSTRAINT wiederverwendung_mit_verkauf_und_nachweis
+    CHECK (art <> 'WIEDERVERWENDUNG' OR (
+        verk_position_id IS NOT NULL
+        AND COALESCE(length(trim(nachweis, char(9,10,13,32))),0) > 0
+    ))
 );
 CREATE TABLE lagerbewegung (
   bewegung_id INTEGER PRIMARY KEY,
@@ -116,12 +122,18 @@ CREATE INDEX idx_bewegung_material ON lagerbewegung(material_id);
 CREATE INDEX idx_res_material ON reservierungsposition(material_id);
 CREATE INDEX idx_sale_material ON verkaufsposition(material_id);
 
--- Two distinct availability concepts:
--- physischer_bestand = material currently in the warehouse (from movement history)
--- planbar = physically stocked quantity, OR (before first goods receipt) the
--- expected starting quantity of an inspected, reusable component/lot.
--- Pre-arrival reservations are explicitly possible, as required by the case's
--- planning advantage; such items are NOT shown as physical warehouse inventory.
+-- Only the most recent recorded inspection determines current clearance.
+-- The inspection ID breaks ties when two results share the same date.
+CREATE VIEW v_materialfreigabe AS
+SELECT m.material_id, COALESCE((
+    SELECT p.ergebnis='GEEIGNET' AND p.schadstoffstatus='UNBEDENKLICH'
+    FROM pruefung p WHERE p.material_id=m.material_id
+    ORDER BY p.pruefdatum DESC, p.pruefung_id DESC
+    LIMIT 1
+),0) AS freigegeben
+FROM materialposition m;
+
+-- Physical stock comes only from recorded warehouse movements.
 CREATE VIEW v_lagerbestand AS
 SELECT m.material_id, m.materialart, m.erfassungsart, m.einheit, m.anfangsmenge,
        COALESCE(SUM(CASE WHEN b.nach_platz_id IS NOT NULL THEN b.menge ELSE 0 END),0)
@@ -129,34 +141,40 @@ SELECT m.material_id, m.materialart, m.erfassungsart, m.einheit, m.anfangsmenge,
 FROM materialposition m LEFT JOIN lagerbewegung b ON b.material_id = m.material_id
 GROUP BY m.material_id;
 
+-- Before first receipt, cleared catalogue quantities can be reserved for planning.
+-- After first receipt, only physical stock backs additional promises. Keep existing
+-- reservations open and expose any uncovered quantity separately.
 CREATE VIEW v_verfuegbarkeit AS
-SELECT x.*,
- CASE WHEN NOT EXISTS (SELECT 1 FROM lagerbewegung b
-                       WHERE b.material_id=x.material_id AND b.bewegungstyp='EINLAGERUNG')
-           THEN x.anfangsmenge ELSE x.physischer_bestand END AS planbare_menge,
- COALESCE((
-  SELECT SUM(rp.menge - COALESCE((SELECT SUM(vp.menge) FROM verkaufsposition vp
-                                 WHERE vp.res_position_id = rp.res_position_id),0))
-  FROM reservierungsposition rp JOIN reservierung r ON r.reservierung_id = rp.reservierung_id
-  WHERE rp.material_id = x.material_id AND r.status='AKTIV'
-),0) AS offen_reserviert,
- (CASE WHEN NOT EXISTS (SELECT 1 FROM lagerbewegung b
-                              WHERE b.material_id=x.material_id AND b.bewegungstyp='EINLAGERUNG')
-          THEN x.anfangsmenge ELSE x.physischer_bestand END) - COALESCE((
-  SELECT SUM(rp.menge - COALESCE((SELECT SUM(vp.menge) FROM verkaufsposition vp
-                                 WHERE vp.res_position_id = rp.res_position_id),0))
-  FROM reservierungsposition rp JOIN reservierung r ON r.reservierung_id = rp.reservierung_id
-  WHERE rp.material_id = x.material_id AND r.status='AKTIV'
-),0) AS frei_verfuegbar
-FROM v_lagerbestand x;
+WITH mengen AS (
+  SELECT x.*, f.freigegeben,
+    EXISTS (SELECT 1 FROM lagerbewegung b
+            WHERE b.material_id=x.material_id AND b.bewegungstyp='EINLAGERUNG') AS wareneingang_erfolgt,
+    COALESCE((
+      SELECT SUM(rp.menge - COALESCE((
+        SELECT SUM(vp.menge) FROM verkaufsposition vp WHERE vp.res_position_id=rp.res_position_id
+      ),0))
+      FROM reservierungsposition rp JOIN reservierung r ON r.reservierung_id=rp.reservierung_id
+      WHERE rp.material_id=x.material_id AND r.status='AKTIV'
+    ),0) AS offen_reserviert
+  FROM v_lagerbestand x JOIN v_materialfreigabe f USING (material_id)
+), planung AS (
+  SELECT mengen.*,
+    CASE WHEN freigegeben=0 THEN 0
+         WHEN wareneingang_erfolgt=0 THEN anfangsmenge ELSE physischer_bestand END AS planbare_menge
+  FROM mengen
+)
+SELECT planung.*,
+  MAX(planbare_menge - offen_reserviert,0) AS frei_verfuegbar,
+  MAX(physischer_bestand - offen_reserviert,0) AS physisch_frei,
+  CASE WHEN wareneingang_erfolgt=1 THEN MAX(offen_reserviert - physischer_bestand,0)
+       ELSE 0 END AS ungedeckte_reservierungsmenge
+FROM planung;
 
 -- Require documented reuse suitability before a reservation (including pre-arrival).
 CREATE TRIGGER trg_reservierungsmenge BEFORE INSERT ON reservierungsposition
 BEGIN
-  SELECT CASE WHEN NOT EXISTS (
-    SELECT 1 FROM pruefung p WHERE p.material_id=NEW.material_id
-    AND p.ergebnis='GEEIGNET' AND p.schadstoffstatus='UNBEDENKLICH'
-  ) THEN RAISE(ABORT,'Material ist nicht fuer Reservierung freigegeben') END;
+  SELECT CASE WHEN (SELECT freigegeben FROM v_materialfreigabe WHERE material_id=NEW.material_id)=0
+    THEN RAISE(ABORT,'Material ist nicht fuer Reservierung freigegeben') END;
   SELECT CASE WHEN NEW.menge > (SELECT frei_verfuegbar FROM v_verfuegbarkeit WHERE material_id=NEW.material_id) + 0.000001
     THEN RAISE(ABORT,'Reservierungsmenge uebersteigt verfuegbaren Bestand') END;
   SELECT CASE WHEN (SELECT status FROM reservierung WHERE reservierung_id=NEW.reservierung_id) <> 'AKTIV'
@@ -167,6 +185,11 @@ END;
 -- and protect free stock when selling without a reservation.
 CREATE TRIGGER trg_verkauf_menge BEFORE INSERT ON verkaufsposition
 BEGIN
+ SELECT CASE WHEN (SELECT freigegeben FROM v_materialfreigabe WHERE material_id=NEW.material_id)=0
+    THEN RAISE(ABORT,'Material ist nicht fuer Verkauf freigegeben') END;
+ SELECT CASE WHEN NEW.menge > (
+    SELECT physischer_bestand FROM v_lagerbestand WHERE material_id=NEW.material_id
+ ) + 0.000001 THEN RAISE(ABORT,'Verkaufsmenge uebersteigt physischen Bestand') END;
  SELECT CASE WHEN NEW.res_position_id IS NOT NULL AND (
     (SELECT rp.material_id FROM reservierungsposition rp WHERE rp.res_position_id=NEW.res_position_id) <> NEW.material_id OR
     (SELECT r.kunde_id FROM reservierungsposition rp JOIN reservierung r ON r.reservierung_id=rp.reservierung_id WHERE rp.res_position_id=NEW.res_position_id) <>
@@ -178,7 +201,7 @@ BEGIN
     FROM reservierungsposition rp WHERE rp.res_position_id=NEW.res_position_id
  ) + 0.000001 THEN RAISE(ABORT,'Verkauf uebersteigt offene Reservierung') END;
  SELECT CASE WHEN NEW.res_position_id IS NULL AND NEW.menge > (
-    SELECT frei_verfuegbar FROM v_verfuegbarkeit WHERE material_id=NEW.material_id
+    SELECT physisch_frei FROM v_verfuegbarkeit WHERE material_id=NEW.material_id
  ) + 0.000001 THEN RAISE(ABORT,'Unreservierter Verkauf uebersteigt freien Bestand') END;
 END;
 
@@ -186,9 +209,12 @@ END;
 CREATE TRIGGER trg_auslagerung BEFORE INSERT ON lagerbewegung
 WHEN NEW.bewegungstyp='AUSLAGERUNG'
 BEGIN
- -- Disposal must not consume quantities promised to customers.
+ SELECT CASE WHEN NEW.verk_position_id IS NOT NULL AND
+   (SELECT freigegeben FROM v_materialfreigabe WHERE material_id=NEW.material_id)=0
+ THEN RAISE(ABORT,'Material ist nicht fuer Auslagerung zum Verkauf freigegeben') END;
+ -- Disposal must protect existing commitments even when the material lacks reuse clearance.
  SELECT CASE WHEN NEW.verwertung_id IS NOT NULL AND NEW.menge >
-   (SELECT frei_verfuegbar FROM v_verfuegbarkeit WHERE material_id=NEW.material_id) + 0.000001
+   (SELECT physisch_frei FROM v_verfuegbarkeit WHERE material_id=NEW.material_id) + 0.000001
  THEN RAISE(ABORT,'Entsorgung wuerde reservierten Bestand verbrauchen') END;
  SELECT CASE WHEN NEW.menge > COALESCE((
    SELECT SUM(CASE WHEN b.nach_platz_id=NEW.von_platz_id THEN b.menge ELSE -b.menge END)
@@ -223,4 +249,88 @@ BEGIN
    WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG'),0) >
    (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id) + 0.000001
  THEN RAISE(ABORT,'Einlagerung uebersteigt katalogisierte Anfangsmenge') END;
+END;
+
+-- A tracked component is always booked as one item at every step. Lots can
+-- still use fractional quantities in units such as area or mass.
+CREATE TRIGGER trg_reservierungsposition_einzelbauteil_insert BEFORE INSERT ON reservierungsposition
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+CREATE TRIGGER trg_reservierungsposition_einzelbauteil_update BEFORE UPDATE OF material_id, menge ON reservierungsposition
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+CREATE TRIGGER trg_verkaufsposition_einzelbauteil_insert BEFORE INSERT ON verkaufsposition
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+CREATE TRIGGER trg_verkaufsposition_einzelbauteil_update BEFORE UPDATE OF material_id, menge ON verkaufsposition
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+CREATE TRIGGER trg_lagerbewegung_einzelbauteil_insert BEFORE INSERT ON lagerbewegung
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+CREATE TRIGGER trg_lagerbewegung_einzelbauteil_update BEFORE UPDATE OF material_id, menge ON lagerbewegung
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+CREATE TRIGGER trg_verwertung_einzelbauteil_insert BEFORE INSERT ON verwertung
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+CREATE TRIGGER trg_verwertung_einzelbauteil_update BEFORE UPDATE OF material_id, menge ON verwertung
+WHEN NEW.menge <> 1 AND (SELECT erfassungsart FROM materialposition WHERE material_id=NEW.material_id)='EINZELBAUTEIL'
+BEGIN
+ SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
+END;
+
+-- A confirmed installation can refer only to a handed-over sale of the same
+-- material. Multiple confirmations may split up that quantity.
+CREATE TRIGGER trg_wiederverwendung_insert AFTER INSERT ON verwertung
+WHEN NEW.art='WIEDERVERWENDUNG'
+BEGIN
+ SELECT CASE WHEN NOT EXISTS (
+    SELECT 1 FROM verkaufsposition vp
+    JOIN lagerbewegung b ON b.verk_position_id=vp.verk_position_id
+    WHERE vp.verk_position_id=NEW.verk_position_id AND vp.material_id=NEW.material_id
+ ) THEN RAISE(ABORT,'Wiederverwendung erfordert eine passende uebergebene Verkaufsposition') END;
+ SELECT CASE WHEN (
+    SELECT SUM(v.menge) FROM verwertung v
+    WHERE v.verk_position_id=NEW.verk_position_id AND v.art='WIEDERVERWENDUNG'
+ ) > (
+    SELECT b.menge FROM lagerbewegung b WHERE b.verk_position_id=NEW.verk_position_id
+ ) + 0.000001 THEN RAISE(ABORT,'Wiederverwendung uebersteigt uebergebene Menge') END;
+END;
+
+CREATE TRIGGER trg_wiederverwendung_update AFTER UPDATE OF art, material_id, verk_position_id, menge ON verwertung
+WHEN NEW.art='WIEDERVERWENDUNG'
+BEGIN
+ SELECT CASE WHEN NOT EXISTS (
+    SELECT 1 FROM verkaufsposition vp
+    JOIN lagerbewegung b ON b.verk_position_id=vp.verk_position_id
+    WHERE vp.verk_position_id=NEW.verk_position_id AND vp.material_id=NEW.material_id
+ ) THEN RAISE(ABORT,'Wiederverwendung erfordert eine passende uebergebene Verkaufsposition') END;
+ SELECT CASE WHEN (
+    SELECT SUM(v.menge) FROM verwertung v
+    WHERE v.verk_position_id=NEW.verk_position_id AND v.art='WIEDERVERWENDUNG'
+ ) > (
+    SELECT b.menge FROM lagerbewegung b WHERE b.verk_position_id=NEW.verk_position_id
+ ) + 0.000001 THEN RAISE(ABORT,'Wiederverwendung uebersteigt uebergebene Menge') END;
 END;

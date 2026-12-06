@@ -107,9 +107,9 @@ The fixture tests these booking paths and the five demo transactions. It assumes
 |---|---|
 | `01_schema.sql` | Creates tables, constraints, triggers, and views |
 | `02_setup.sql` | Inserts initial reference and inventory data |
-| `03_fuenf_geschaeftsvorfaelle.sql` | Implements five business transactions |
-| `04_pruefen.sql` | Contains verification queries |
-| `05_wachstumsanalysen.sql` | Contains the two SQL analyses |
+| `03_five_transactions.sql` | Implements five business transactions |
+| `04_proofs.sql` | Contains verification queries |
+| `05_SQL_analyses.sql` | Contains the two SQL analyses |
 | `build_db.py` | Builds the SQLite database |
 | `test_db.py` | Runs automated validation tests |
 | `zweitbau.sqlite` | Implemented SQLite database |
@@ -126,21 +126,19 @@ All database files are located in the `database/` directory.
 
 No additional Python packages are required for the database scripts.
 
-### Build the Database
+### Verify the hand-in database
 
 From the repository root, run:
 
-`python3 database/build_db.py`
+```sh
+python3 database/test_db.py
+```
 
-This creates or rebuilds `database/zweitbau.sqlite` using the SQL scripts.
+This rebuilds the five business cases in a temporary directory, checks the shipped `database/zweitbau.sqlite` against that build, and runs the integrity checks and both SQL reports. It also verifies the four booking rules on a copy. The checked-in database can be opened directly with a SQLite viewer.
 
-### Run Validation Tests
+The disposal demonstration uses batch 102 at B-01. GV5 books 25 bricks. After all five cases, 375 are physically in stock, 50 are reserved and 325 are free. The test on a copy books 325 successfully, then rolls it back. A new attempt to book 326 is rejected with `Entsorgung wuerde reservierten Bestand verbrauchen`. The rollback also removes the attempted disposition record and restores the starting state.
 
-`python3 database/test_db.py`
-
-The tests verify the implemented tables, business transactions, quantities, keys, and selected integrity rules.
-
-The five test transactions have been executed successfully in the development environment.
+To regenerate the repository's SQLite file from the source scripts, run `python3 database/build_db.py`.
 
 ## 7. Five Business Transactions
 
@@ -184,7 +182,7 @@ Calculates physical material quantities stored in regional warehouses using inve
 
 **Management purpose:** Evaluate regional stock distribution and support warehouse and stock-transfer planning.
 
-Both queries use multiple relational tables and can be found in `database/05_wachstumsanalysen.sql`.
+Both queries use multiple relational tables and can be found in `database/05_SQL_analyses.sql`.
 
 The current results are based on fictional data from one region and are intended to demonstrate analytical functionality, not to justify actual expansion investments.
 

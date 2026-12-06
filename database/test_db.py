@@ -1,42 +1,119 @@
-"""Quick assertions for the demo data and integrity rules (no external packages)."""
+"""Rebuild and verify the Zweitbau demonstration using only Python's standard library."""
+from contextlib import closing
 from pathlib import Path
+import shutil
 import sqlite3
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
-path = Path(__file__).resolve().parent / 'zweitbau.sqlite'
-with sqlite3.connect(path) as conn:
-    conn.execute('PRAGMA foreign_keys=ON')
-    assert conn.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
-    assert conn.execute('PRAGMA foreign_key_check').fetchall() == []
-    assert conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone()[0] == 14
-    rows = conn.execute('SELECT material_id, physischer_bestand, offen_reserviert, frei_verfuegbar FROM v_verfuegbarkeit ORDER BY material_id').fetchall()
-    assert rows == [(101,0.0,0,0.0),(102,375.0,50.0,325.0)], rows
-    assert conn.execute('SELECT COUNT(*) FROM reservierung').fetchone()[0] == 2
-    assert conn.execute('SELECT COUNT(*) FROM verkauf').fetchone()[0] == 2
-    assert conn.execute('SELECT COUNT(*) FROM verwertung').fetchone()[0] == 1
-    for sql, args in [
-        ('INSERT INTO reservierungsposition VALUES (3,2,102,400)', ()),
-        ("INSERT INTO lagerbewegung (material_id,von_platz_id,datum,menge,bewegungstyp,verwertung_id) VALUES (102,2,'2026-11-06',350,'AUSLAGERUNG',1)",()),
-    ]:
-        try:
-            conn.execute(sql,args)
-        except sqlite3.IntegrityError:
-            pass
-        else:
-            raise AssertionError('Expected rule to reject invalid transaction: '+sql)
-        conn.rollback()
-print('ALL TESTS PASSED: 14 tables, 5 cases, quantities, keys, rule enforcement')
+
+folder = Path(__file__).resolve().parent
+path = folder / 'zweitbau.sqlite'
+availability_query = """
+    SELECT material_id, physischer_bestand, offen_reserviert, frei_verfuegbar
+    FROM v_verfuegbarkeit ORDER BY material_id
+"""
+expected_availability = [(101, 0, 0, 0), (102, 375, 50, 325)]
+
+
+def query_results(connection, script):
+    statement = ''
+    results = []
+    for line in (folder / script).read_text(encoding='utf-8').splitlines(keepends=True):
+        statement += line
+        if sqlite3.complete_statement(statement):
+            cursor = connection.execute(statement)
+            if cursor.description is not None:
+                results.append(cursor.fetchall())
+            statement = ''
+    assert not statement.strip(), f'Incomplete SQL statement in {script}'
+    return results
+
+
+def verify_demo(connection):
+    integrity, foreign_keys, stock, transactions, audit = query_results(connection, '04_proofs.sql')
+    assert integrity == [('ok',)], integrity
+    assert foreign_keys == [], foreign_keys
+    assert [(row[0], *row[2:]) for row in stock] == expected_availability, stock
+    assert [(row[0].split(':', 1)[0], *row[2:]) for row in transactions] == [
+        ('GV1', 101, 1), ('GV2', 102, 150), ('GV3', 101, 1),
+        ('GV4', 102, 100), ('GV5', 102, 25),
+    ], transactions
+    assert audit == [('Unmatched sale lines', 0), ('Unmatched disposals', 0)], audit
+    assert connection.execute("""
+        SELECT l.platzcode, b.menge FROM lagerbewegung AS b
+        JOIN lagerplatz AS l ON l.lagerplatz_id=b.von_platz_id
+        JOIN verwertung AS v ON v.verwertung_id=b.verwertung_id
+        WHERE v.verwertung_id=1 AND b.material_id=102 AND b.bewegungstyp='AUSLAGERUNG'
+    """).fetchall() == [('B-01', 25)]
+    assert connection.execute("""
+        SELECT COUNT(*) FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'
+    """).fetchone() == (14,)
+    sales, inventory = query_results(connection, '05_SQL_analyses.sql')
+    assert sales == [
+        ('Ostschweiz', 'Backsteine', 'Stueck', 100, 1),
+        ('Ostschweiz', 'Fenster', 'Stueck', 1, 1),
+    ], sales
+    assert inventory == [('Ostschweiz', 'Regionallager Ost', 'Backsteine', 'Stueck', 375)], inventory
 
 
 def expect_rejection(connection, sql, reason, parameters=()):
+    previous = list(connection.iterdump())
     try:
         connection.execute(sql, parameters)
     except sqlite3.IntegrityError as error:
         assert reason in str(error), error
     else:
         raise AssertionError(f'Expected rejection: {reason}')
+    assert list(connection.iterdump()) == previous, f'Failed statement changed data: {reason}'
 
 
-# Exercise the new rules on an in-memory copy. The five business cases on disk
+def verify_disposal_boundary(connection):
+    before = list(connection.iterdump())
+    insert_disposal = """INSERT INTO verwertung
+        VALUES (2,102,NULL,'2026-11-06','ENTSORGUNG',?,'Testbetrieb','Grenztest')"""
+    insert_outbound = """INSERT INTO lagerbewegung
+        (material_id,von_platz_id,datum,menge,bewegungstyp,verwertung_id)
+        VALUES (102,2,'2026-11-06',?,'AUSLAGERUNG',2)"""
+    reason = 'Entsorgung wuerde reservierten Bestand verbrauchen'
+    for quantity in (325, 326):
+        connection.execute('SAVEPOINT disposal_test')
+        try:
+            connection.execute(insert_disposal, (quantity,))
+            if quantity == 325:
+                connection.execute(insert_outbound, (quantity,))
+                assert connection.execute(availability_query).fetchall() == [
+                    (101, 0, 0, 0), (102, 50, 50, 0),
+                ]
+            else:
+                expect_rejection(connection, insert_outbound, reason, (quantity,))
+        finally:
+            connection.execute('ROLLBACK TO disposal_test')
+            connection.execute('RELEASE disposal_test')
+        assert list(connection.iterdump()) == before
+    assert connection.execute(availability_query).fetchall() == expected_availability
+    print(f'GV5: 25 accepted at B-01. Boundary: 325 accepted, 326 rejected ({reason}).')
+    print('After rollback: 375 physical, 50 reserved, 325 free.')
+
+
+with TemporaryDirectory(prefix='zweitbau-verify-') as work:
+    build_dir = Path(work) / 'database'
+    shutil.copytree(folder, build_dir, ignore=shutil.ignore_patterns('*.sqlite', '*.sqlite-*', '__pycache__'))
+    subprocess.run([sys.executable, str(build_dir / 'build_db.py')], check=True)
+    with closing(sqlite3.connect(build_dir / path.name)) as rebuilt, closing(
+        sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True)
+    ) as shipped, closing(sqlite3.connect(':memory:')) as baseline:
+        verify_demo(rebuilt)
+        verify_demo(shipped)
+        assert list(rebuilt.iterdump()) == list(shipped.iterdump()), 'Shipped database differs from rebuilt data'
+        shipped.backup(baseline)
+        baseline.execute('PRAGMA foreign_keys=ON')
+        verify_disposal_boundary(baseline)
+print('PASS: scratch rebuild and shipped database agree. Five business cases and two SQL reports verified.')
+
+
+# Exercise the Step 2 rules on an in-memory copy. The five business cases on disk
 # remain the hand-in fixture.
 with sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True) as source, sqlite3.connect(':memory:') as demo:
     source.backup(demo)

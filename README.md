@@ -168,23 +168,15 @@ The implementation distinguishes physical stock from active reservations, suppor
 
 Two SQL analyses were developed.
 
-### Analysis 1 — Regional Demand
+### A1 — Absatz nach Kundenregion
 
-Identifies which material categories are purchased in different customer regions.
+Reports booked sales quantities by customer region, material, and unit. Comparing equivalent periods across customer regions can help select where to investigate a pilot. The demonstration contains 100 bricks and one window sold to customers in Ostschweiz.
 
-The query combines customer, sale, sale-position, and material information.
+### A2 — Physischer Bestand nach Lager
 
-**Management purpose:** Identify regional demand patterns and support decisions about potential expansion markets.
+Reports current physical stock from recorded warehouse movements. The demonstration shows 375 bricks at Regionallager Ost. The separate availability view `v_verfuegbarkeit` shows 50 reserved and 325 free for batch 102. Physical and free stock, warehouse capacity, and transport costs together help assess which warehouse could supply a pilot.
 
-### Analysis 2 — Regional Warehouse Inventory
-
-Calculates physical material quantities stored in regional warehouses using inventory movement records.
-
-**Management purpose:** Evaluate regional stock distribution and support warehouse and stock-transfer planning.
-
-Both queries use multiple relational tables and can be found in `database/05_SQL_analyses.sql`.
-
-The current results are based on fictional data from one region and are intended to demonstrate analytical functionality, not to justify actual expansion investments.
+The demonstration has one region and one warehouse. In [process 3](diagrams/EPC_process_3.png), the management decision is to gather comparative data. The SQL in [05_SQL_analyses.sql](database/05_SQL_analyses.sql) covers all booked sales and current physical stock. Monthly reporting and historical snapshots are future requirements.
 
 ## 9. Enterprise Architecture Principles
 

@@ -2,7 +2,7 @@
 -- Uses the existing Task 4 database unchanged.
 -- Data are fictional, illustrative test data.
 
--- ANALYSE 1: Verkaufsnachfrage nach Kundenregion und Materialart.
+-- ANALYSE 1: Absatz nach Kundenregion. Über alle gebuchten Verkaufspositionen.
 -- At least four tables: verkauf, kunde, verkaufsposition, materialposition.
 -- Sales quantities are summed only within the same material measurement unit.
 -- 'region' is the CUSTOMER region (demand origin), not necessarily the warehouse region.
@@ -19,7 +19,7 @@ JOIN materialposition AS m ON m.material_id = vp.material_id
 GROUP BY k.region, m.materialart, m.einheit
 ORDER BY k.region, verkaufte_menge DESC, m.materialart;
 
--- ANALYSE 2: Aktueller physischer Lagerbestand nach Lager und Materialart.
+-- ANALYSE 2: Physischer Bestand nach Lager. Aktueller Datenstand.
 -- Movement-based balances avoid confusing reservations with physical stock.
 -- INNER JOIN is intentional: show inventory that currently exists in locations,
 -- not sold-out historical positions.

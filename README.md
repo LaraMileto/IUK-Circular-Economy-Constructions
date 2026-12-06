@@ -30,7 +30,15 @@ The project addresses seven tasks:
 
 ## 3. Business Processes
 
-Three business processes form the basis of the information system.
+Three business processes form the basis of the information system. Each diagram shows the full flow on a single canvas. The F-numbers link each function to its roles and information objects.
+
+| Process | Full diagram on GitHub | Editable file |
+|---|---|---|
+| Bauteilgewinnung und Einlagerung | [View SVG](diagrams/business_processes/01_bauteilgewinnung_einlagerung.svg) | [Open or download .drawio](diagrams/business_processes/01_bauteilgewinnung_einlagerung.drawio) |
+| Reservierung, Verkauf und Verwertung | [View SVG](diagrams/business_processes/02_reservierung_verkauf_verwertung.svg) | [Open or download .drawio](diagrams/business_processes/02_reservierung_verkauf_verwertung.drawio) |
+| Managementinformationsversorgung | [View SVG](diagrams/business_processes/03_managementinformationsversorgung.svg) | [Open or download .drawio](diagrams/business_processes/03_managementinformationsversorgung.drawio) |
+
+Use the SVG links to view the diagram in GitHub. To edit, download the corresponding `.drawio` file and open it in diagrams.net.
 
 ### Process 1 — Component Recovery and Warehousing
 

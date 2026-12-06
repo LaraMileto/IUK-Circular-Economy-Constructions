@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1449" height="4019" viewBox="0 0 1449 4019">
+<title>1E  Einlagerung buchen</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#435768"/></marker></defs>
+<rect x="0.0" y="0.0" width="1449.0" height="4019.0" fill="#ffffff" stroke="none" rx="0"/>
+<rect x="34.0" y="162.8" width="929.0" height="1.0" fill="#d8e6e1" stroke="none" rx="0"/>
+<rect x="978.0" y="146.8" width="440.0" height="34.0" fill="#eaf3ef" stroke="none" rx="4"/>
+<rect x="978.0" y="209.8" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="254.8" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="299.8" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="34.0" y="945.3" width="929.0" height="1.0" fill="#d8e6e1" stroke="none" rx="0"/>
+<rect x="978.0" y="929.3" width="440.0" height="34.0" fill="#eaf3ef" stroke="none" rx="4"/>
+<rect x="978.0" y="992.3" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="1037.3" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="1082.3" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="1127.3" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="34.0" y="1561.9" width="929.0" height="1.0" fill="#d8e6e1" stroke="none" rx="0"/>
+<rect x="978.0" y="1545.9" width="440.0" height="34.0" fill="#eaf3ef" stroke="none" rx="4"/>
+<rect x="978.0" y="1608.9" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="1653.9" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="1698.9" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="1743.9" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="1788.9" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="34.0" y="2365.3" width="929.0" height="1.0" fill="#d8e6e1" stroke="none" rx="0"/>
+<rect x="978.0" y="2349.3" width="440.0" height="34.0" fill="#eaf3ef" stroke="none" rx="4"/>
+<rect x="978.0" y="2412.3" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="2457.3" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="2502.3" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="34.0" y="3226.0" width="929.0" height="1.0" fill="#d8e6e1" stroke="none" rx="0"/>
+<rect x="978.0" y="3210.0" width="440.0" height="34.0" fill="#eaf3ef" stroke="none" rx="4"/>
+<rect x="978.0" y="3273.0" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="3318.0" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="3363.0" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<rect x="978.0" y="3408.0" width="440.0" height="41.0" fill="#f1f5f7" stroke="none" rx="3"/>
+<polyline points="214.3,296.6 214.3,321.4" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214.3,390.4 214.3,414.6" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214.3,483.6 214.3,508.1" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214.3,577.4 214.3,601.6" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214.3,670.9 214.3,695.1" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="214.3,764.4 214.3,788.6" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="225.0,857.7 225.0,1011.6" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="224.2,1041.7 224.2,1067.3" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="368.3,1136.6 368.3,1160.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="394.0,1178.2 657.6,1178.2 657.6,1218.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="342.7,1178.2 253.4,1178.2 253.4,1218.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="368.3,1193.6 368.3,1218.0" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="657.6,1287.3 657.6,1311.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="657.6,1380.8 657.6,1405.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="656.8,1474.2 656.8,1626.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="195.6,1287.3 195.6,1311.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="189.0,1380.8 189.0,1405.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="86.2,1428.7 86.2,1027.5 188.7,1027.5" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="426.6,1287.3 426.6,1311.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="426.6,1380.8 426.6,1405.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="591.6,1695.8 591.6,1720.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="591.6,1789.3 591.6,1813.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="591.6,1846.7 591.6,1871.0" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="592.7,1940.0 592.7,1964.4" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="618.3,1981.2 740.7,1981.2 740.7,2022.9" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="567.0,1981.2 394.2,1981.2 394.2,2021.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="592.7,1997.3 592.7,2021.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="823.7,2090.8 823.7,2115.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="823.7,2184.2 823.7,2208.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="826.2,2277.7 826.2,2447.6 782.2,2447.6" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="361.7,2090.8 361.7,2115.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="355.1,2184.2 355.1,2208.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="252.3,2232.2 252.3,1830.5 566.0,1830.5" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="592.7,2090.8 592.7,2115.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="592.7,2184.2 592.7,2208.7" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="730.9,2447.6 703.2,2447.6 703.2,2487.5" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="558.6,2556.6 558.6,2580.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="532.9,2598.3 416.7,2598.3 416.7,3080.9" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="558.6,2613.6 558.6,2638.1" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="572.1,3138.5 572.1,3307.8 534.9,3307.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="558.6,2707.1 558.6,2731.6" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="558.6,2800.8 558.6,2825.0" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="584.2,2842.5 686.2,2842.5 686.2,2882.4" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="558.6,2857.9 558.6,2882.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="756.6,2882.4 756.6,2463.1" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="583.9,2951.4 583.9,2975.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="685.7,3044.9 685.7,3069.3" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="497.6,3321.8 497.6,3348.1" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="409.0,3417.2 409.0,3441.5" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="383.4,3458.5 263.2,3458.5 263.2,3503.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="409.0,3474.3 409.0,3498.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="178.0,3567.9 178.0,3592.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="178.0,3661.4 178.0,3685.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="178.0,3754.9 178.0,3779.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="178.0,3848.4 178.0,3872.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="409.0,3567.9 409.0,3592.2" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="415.6,3661.4 415.6,3685.8" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="518.5,3709.5 518.5,3322.6" fill="none" stroke="#435768" stroke-width="1.25" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="35.0" y="61.0" text-anchor="start" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#192d39">Bauteilgewinnung und Einlagerung</text>
+<text x="36.0" y="92.0" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#4c6270">Erweiterte ereignisgesteuerte Prozesskette</text>
+<text x="36.0" y="116.0" text-anchor="start" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#192d39">Orange: Ereignis    Blau: Funktion    XOR: genau ein Pfad    AND: alle Pfade    †: manuell oder ausserhalb von SQLite</text>
+<text x="986.0" y="168.8" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1A  Katalog erfassen</text>
+<text x="986.0" y="199.8" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
+<text x="986.0" y="224.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Projektleitung</text>
+<text x="986.0" y="240.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Gebäude · Projekt</text>
+<text x="986.0" y="269.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Erfassungsteam</text>
+<text x="986.0" y="285.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Art · Mass · Zustand · Baujahr · Menge</text>
+<text x="986.0" y="314.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Erfassungsteam</text>
+<text x="986.0" y="330.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Materialposition · Erfassungsart · Einheit</text>
+<text x="986.0" y="951.3" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1B  Eignung und Freigabe</text>
+<text x="986.0" y="982.3" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
+<text x="986.0" y="1007.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Fachprüfung / Gutachter</text>
+<text x="986.0" y="1023.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Prüfung · Prüfdatum · Zustand · Schadstoffstatus</text>
+<text x="986.0" y="1052.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Qualitätssicherung</text>
+<text x="986.0" y="1068.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Prüfung · Material-ID · fachliche Freigabe †</text>
+<text x="986.0" y="1097.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Qualitätssicherung</text>
+<text x="986.0" y="1113.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Offener Prüfbefund · Nachprüfauftrag †</text>
+<text x="986.0" y="1142.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Projektleitung / Entsorger</text>
+<text x="986.0" y="1158.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Entsorgungsauftrag † · Verwertung · Nachweis</text>
+<text x="986.0" y="1567.9" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1C  Ausbau und Transport</text>
+<text x="986.0" y="1598.9" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
+<text x="986.0" y="1623.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Rückbauteam</text>
+<text x="986.0" y="1639.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Ausbauauftrag † · Material-ID · Ausbaudatum</text>
+<text x="986.0" y="1668.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Qualitätssicherung</text>
+<text x="986.0" y="1684.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Soll-/Ist-Menge † · Prüfung · Schadensbefund †</text>
+<text x="986.0" y="1713.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Aufbereitung / Logistik</text>
+<text x="986.0" y="1729.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Transportauftrag † · Lager · Verfügbarkeit ab</text>
+<text x="986.0" y="1758.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Rückbau / Vertrieb</text>
+<text x="986.0" y="1774.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Abweichungsprotokoll † · Betroffene Reservierungen</text>
+<text x="986.0" y="1803.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F5  Projektleitung / Entsorger</text>
+<text x="986.0" y="1819.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Verwertung · Nachweis</text>
+<text x="986.0" y="2371.3" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1D  Wareneingang prüfen</text>
+<text x="986.0" y="2402.3" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
+<text x="986.0" y="2427.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Wareneingang</text>
+<text x="986.0" y="2443.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Lieferbeleg † · Materialposition · Prüfung</text>
+<text x="986.0" y="2472.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Wareneingang / Logistik</text>
+<text x="986.0" y="2488.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Abweichungsbeleg † · Sperrzone †</text>
+<text x="986.0" y="2517.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Logistik / Projektleitung</text>
+<text x="986.0" y="2533.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Rückgabebeleg † · Verwertung, falls entsorgt</text>
+<text x="986.0" y="3232.0" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1E  Einlagerung buchen</text>
+<text x="986.0" y="3263.0" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
+<text x="986.0" y="3288.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Lagerplanung</text>
+<text x="986.0" y="3304.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Lager · Lagerplatz · Platzbedarf †</text>
+<text x="986.0" y="3333.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Lagerpersonal</text>
+<text x="986.0" y="3349.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Material-ID · Lagerplatz · Ist-Menge</text>
+<text x="986.0" y="3378.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Lagerpersonal</text>
+<text x="986.0" y="3394.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Lagerbewegung · EINLAGERUNG</text>
+<text x="986.0" y="3423.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Lagerpersonal / Lagerplanung</text>
+<text x="986.0" y="3439.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Umschlagfläche † · Platzfreigabe †</text>
+<polygon points="132.0,227.5 296.6,227.5 317.1,262.2 296.6,296.8 132.0,296.8 111.5,262.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="214.3" y="259.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Rückbauprojekt</text>
+<text x="214.3" y="274.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">freigegeben</text>
+<rect x="111.5" y="321.2" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="214.3" y="345.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F1</text>
+<text x="214.3" y="360.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Herkunft und Projektdaten</text>
+<text x="214.3" y="376.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">abgleichen</text>
+<polygon points="132.0,414.6 296.6,414.6 317.1,449.2 296.6,483.9 132.0,483.9 111.5,449.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="214.3" y="454.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Herkunft zugeordnet</text>
+<rect x="111.5" y="508.1" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="214.3" y="532.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F2</text>
+<text x="214.3" y="547.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Materialmerkmale vor Ort</text>
+<text x="214.3" y="563.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">erfassen</text>
+<polygon points="132.0,601.6 296.6,601.6 317.1,636.2 296.6,670.9 132.0,670.9 111.5,636.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="214.3" y="641.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Rohkatalog liegt vor</text>
+<rect x="111.5" y="695.1" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="214.3" y="719.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
+<text x="214.3" y="734.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Einzelteil oder Charge</text>
+<text x="214.3" y="750.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">bilden und ID vergeben</text>
+<polygon points="132.0,788.6 296.6,788.6 317.1,823.2 296.6,857.9 132.0,857.9 111.5,823.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="214.3" y="820.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Materialposition</text>
+<text x="214.3" y="836.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">identifiziert</text>
+<ellipse cx="214.3" cy="1026.6" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="214.3" y="1031.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<rect x="208.3" y="1067.3" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="311.1" y="1083.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F1</text>
+<text x="311.1" y="1099.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Zustand und</text>
+<text x="311.1" y="1114.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Schadstoffbefund fachlich</text>
+<text x="311.1" y="1130.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">bewerten</text>
+<ellipse cx="368.3" cy="1177.3" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="368.3" y="1182.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<polygon points="575.3,1218.0 739.9,1218.0 760.5,1252.7 739.9,1287.3 575.3,1287.3 554.8,1252.7" fill="#fff0d1" stroke="#a96720"/>
+<text x="657.6" y="1257.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Geeignet und unbedenklich</text>
+<rect x="554.8" y="1311.5" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="657.6" y="1335.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F2</text>
+<text x="657.6" y="1351.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Freigabe erteilen und</text>
+<text x="657.6" y="1366.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Befund dokumentieren †</text>
+<polygon points="575.3,1405.0 739.9,1405.0 760.5,1439.7 739.9,1474.3 575.3,1474.3 554.8,1439.7" fill="#fff0d1" stroke="#a96720"/>
+<text x="657.6" y="1437.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Material für Ausbau</text>
+<text x="657.6" y="1452.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">freigegeben</text>
+<polygon points="113.3,1218.0 277.9,1218.0 298.4,1252.7 277.9,1287.3 113.3,1287.3 92.8,1252.7" fill="#fff0d1" stroke="#a96720"/>
+<text x="195.6" y="1250.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Eignung offen, kein</text>
+<text x="195.6" y="1265.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ausschluss</text>
+<rect x="92.8" y="1311.5" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="195.6" y="1335.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
+<text x="195.6" y="1351.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Position sperren und</text>
+<text x="195.6" y="1366.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Nachprüfung veranlassen †</text>
+<polygon points="100.1,1405.0 264.7,1405.0 285.2,1439.7 264.7,1474.3 100.1,1474.3 79.6,1439.7" fill="#fff0d1" stroke="#a96720"/>
+<text x="182.4" y="1437.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ergänzender Befund liegt</text>
+<text x="182.4" y="1452.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">vor</text>
+<polygon points="344.3,1218.0 508.9,1218.0 529.5,1252.7 508.9,1287.3 344.3,1287.3 323.8,1252.7" fill="#fff0d1" stroke="#a96720"/>
+<text x="426.6" y="1257.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ungeeignet oder belastet</text>
+<rect x="323.8" y="1311.5" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="426.6" y="1335.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F4</text>
+<text x="426.6" y="1351.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Abtransport und Nachweis</text>
+<text x="426.6" y="1366.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">koordinieren †</text>
+<polygon points="344.3,1405.0 508.9,1405.0 529.5,1439.7 508.9,1474.3 344.3,1474.3 323.8,1439.7" fill="#fff0d1" stroke="#a96720"/>
+<text x="426.6" y="1437.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Entsorgung vor</text>
+<text x="426.6" y="1452.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Einlagerung belegt</text>
+<rect x="488.8" y="1626.6" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="591.6" y="1643.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F1</text>
+<text x="591.6" y="1658.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Selektiv ausbauen und</text>
+<text x="591.6" y="1674.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Material-ID kennzeichnen</text>
+<text x="591.6" y="1689.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">†</text>
+<polygon points="509.3,1720.1 673.9,1720.1 694.5,1754.8 673.9,1789.4 509.3,1789.4 488.8,1754.8" fill="#fff0d1" stroke="#a96720"/>
+<text x="591.6" y="1752.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Material identifizierbar</text>
+<text x="591.6" y="1767.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">ausgebaut</text>
+<ellipse cx="591.6" cy="1830.2" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="591.6" y="1835.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<rect x="489.9" y="1870.8" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="592.7" y="1887.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F2</text>
+<text x="592.7" y="1902.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ist-Menge, Zustand und</text>
+<text x="592.7" y="1918.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Transportfähigkeit</text>
+<text x="592.7" y="1933.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">bewerten</text>
+<ellipse cx="592.7" cy="1980.9" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="592.7" y="1985.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<polygon points="741.4,2021.5 906.0,2021.5 926.5,2056.2 906.0,2090.8 741.4,2090.8 720.9,2056.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="823.7" y="2061.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Transportfähig</text>
+<rect x="720.9" y="2115.0" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="823.7" y="2131.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
+<text x="823.7" y="2146.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Aufbereiten, Platz</text>
+<text x="823.7" y="2162.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">abklären und</text>
+<text x="823.7" y="2177.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">transportieren †</text>
+<polygon points="741.4,2208.5 906.0,2208.5 926.5,2243.2 906.0,2277.8 741.4,2277.8 720.9,2243.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="823.7" y="2240.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ware im Lager</text>
+<text x="823.7" y="2255.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">eingetroffen</text>
+<polygon points="279.4,2021.5 444.0,2021.5 464.6,2056.2 444.0,2090.8 279.4,2090.8 258.9,2056.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="361.7" y="2061.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Abweichung behebbar</text>
+<rect x="258.9" y="2115.0" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="361.7" y="2139.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F4</text>
+<text x="361.7" y="2154.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Nacharbeiten und Vertrieb</text>
+<text x="361.7" y="2170.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">bei Bedarf informieren †</text>
+<polygon points="266.2,2208.5 430.8,2208.5 451.4,2243.2 430.8,2277.8 266.2,2277.8 245.7,2243.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="348.5" y="2240.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Position zur</text>
+<text x="348.5" y="2255.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Nachkontrolle bereit</text>
+<polygon points="510.4,2021.5 675.0,2021.5 695.5,2056.2 675.0,2090.8 510.4,2090.8 489.9,2056.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="592.7" y="2061.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Endgültig ausgeschlossen</text>
+<rect x="489.9" y="2115.0" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="592.7" y="2139.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F5</text>
+<text x="592.7" y="2154.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Entsorgung vor</text>
+<text x="592.7" y="2170.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Einlagerung dokumentieren</text>
+<polygon points="510.4,2208.5 675.0,2208.5 695.5,2243.2 675.0,2277.8 510.4,2277.8 489.9,2243.2" fill="#fff0d1" stroke="#a96720"/>
+<text x="592.7" y="2240.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Entsorgung vor</text>
+<text x="592.7" y="2255.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Einlagerung belegt</text>
+<ellipse cx="756.6" cy="2446.6" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="756.6" y="2451.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<rect x="505.2" y="2487.3" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="608.1" y="2511.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F1</text>
+<text x="608.1" y="2527.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Lieferung gegen ID, Menge</text>
+<text x="608.1" y="2542.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">und Zustand prüfen</text>
+<ellipse cx="558.6" cy="2597.3" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="558.6" y="2602.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<polygon points="423.5,3069.2 588.1,3069.2 608.7,3103.9 588.1,3138.6 423.5,3138.6 403.0,3103.9" fill="#fff0d1" stroke="#a96720"/>
+<text x="505.8" y="3108.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Lieferung angenommen</text>
+<polygon points="476.3,2638.0 640.9,2638.0 661.5,2672.7 640.9,2707.3 476.3,2707.3 455.8,2672.7" fill="#fff0d1" stroke="#a96720"/>
+<text x="558.6" y="2677.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Lieferung abweichend</text>
+<rect x="455.8" y="2731.5" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="558.6" y="2747.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F2</text>
+<text x="558.6" y="2763.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ware separieren,</text>
+<text x="558.6" y="2778.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Abweichung mit Logistik</text>
+<text x="558.6" y="2794.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">klären †</text>
+<ellipse cx="558.6" cy="2841.5" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="558.6" y="2846.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<polygon points="682.0,2882.2 846.6,2882.2 867.1,2916.9 846.6,2951.6 682.0,2951.6 661.4,2916.9" fill="#fff0d1" stroke="#a96720"/>
+<text x="764.3" y="2921.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Abweichung korrigiert</text>
+<polygon points="451.0,2882.2 615.6,2882.2 636.1,2916.9 615.6,2951.6 451.0,2951.6 430.4,2916.9" fill="#fff0d1" stroke="#a96720"/>
+<text x="533.3" y="2914.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Lieferung endgültig</text>
+<text x="533.3" y="2929.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">abgewiesen</text>
+<rect x="531.6" y="2975.8" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="634.5" y="2992.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
+<text x="634.5" y="3007.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Rückführung bzw.</text>
+<text x="634.5" y="3023.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Entsorgungsweg</text>
+<text x="634.5" y="3038.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">dokumentieren †</text>
+<polygon points="654.5,3069.2 819.1,3069.2 839.6,3103.9 819.1,3138.6 654.5,3138.6 633.9,3103.9" fill="#fff0d1" stroke="#a96720"/>
+<text x="736.8" y="3101.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Abweisung und Verbleib</text>
+<text x="736.8" y="3116.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">belegt</text>
+<ellipse cx="509.1" cy="3307.3" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="509.1" y="3312.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<rect x="306.1" y="3348.0" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="409.0" y="3372.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F1</text>
+<text x="409.0" y="3387.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Geeigneten Platz und</text>
+<text x="409.0" y="3403.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Kapazität ermitteln †</text>
+<ellipse cx="409.0" cy="3458.0" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
+<text x="409.0" y="3463.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
+<polygon points="95.7,3498.8 260.3,3498.8 280.9,3533.4 260.3,3568.1 95.7,3568.1 75.2,3533.4" fill="#fff0d1" stroke="#a96720"/>
+<text x="178.0" y="3530.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Geeigneter Platz ist</text>
+<text x="178.0" y="3546.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">verfügbar</text>
+<rect x="75.2" y="3592.2" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="178.0" y="3616.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F2</text>
+<text x="178.0" y="3631.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Material am zugewiesenen</text>
+<text x="178.0" y="3647.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Platz einlagern</text>
+<polygon points="95.7,3685.8 260.3,3685.8 280.9,3720.4 260.3,3755.1 95.7,3755.1 75.2,3720.4" fill="#fff0d1" stroke="#a96720"/>
+<text x="178.0" y="3725.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Material am Lagerplatz</text>
+<rect x="75.2" y="3779.2" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="178.0" y="3803.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
+<text x="178.0" y="3818.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ist-Menge als Einlagerung</text>
+<text x="178.0" y="3834.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">buchen</text>
+<polygon points="95.7,3872.8 260.3,3872.8 280.9,3907.4 260.3,3942.1 95.7,3942.1 75.2,3907.4" fill="#fff0d1" stroke="#a96720"/>
+<text x="178.0" y="3904.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Physischer Bestand ist</text>
+<text x="178.0" y="3920.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">erfasst</text>
+<polygon points="326.7,3498.8 491.3,3498.8 511.8,3533.4 491.3,3568.1 326.7,3568.1 306.1,3533.4" fill="#fff0d1" stroke="#a96720"/>
+<text x="409.0" y="3530.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Kein geeigneter Platz</text>
+<text x="409.0" y="3546.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">verfügbar</text>
+<rect x="306.1" y="3592.2" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
+<text x="409.0" y="3608.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F4</text>
+<text x="409.0" y="3624.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ware sichern und</text>
+<text x="409.0" y="3639.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Platzfreigabe veranlassen</text>
+<text x="409.0" y="3655.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">†</text>
+<polygon points="339.9,3685.8 504.5,3685.8 525.0,3720.4 504.5,3755.1 339.9,3755.1 319.4,3720.4" fill="#fff0d1" stroke="#a96720"/>
+<text x="422.2" y="3725.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Platzfreigabe liegt vor</text>
+</svg>

@@ -56,14 +56,14 @@ Covers customer inquiries, availability checks, reservations, sales, and the doc
 
 *Managementinformationsversorgung*
 
-Aggregates operational data into management information supporting inventory planning, regional expansion, and strategic decision-making.
+Checks reporting periods, regions, units and data quality; prepares A1 (monthly regional sales and current open commitments) and A2 (monthly warehouse flows and cumulative stock) in parallel; consolidates both reports for management to assess locations, warehouse resources and further evidence needs. See the [updated eEPK](diagrams/business_processes/03_managementinformationsversorgung.svg).
 
 The processes are modelled using EPC notation introduced in the course.
 
 ## 4. Data Model
 
-- [ER overview](diagrams/ER_model.png)
-- [Detailed SQLite ER diagram (zoomable SVG)](diagrams/ER_model_detailed.svg) · [Editable Graphviz source](diagrams/ER_model_detailed.dot)
+- [ER overview](diagrams/ER_diagram/ER_model.png)
+- [Detailed SQLite ER diagram (zoomable SVG)](diagrams/ER_diagram/ER_model_detailed.svg) · [Editable Graphviz source](diagrams/ER_diagram/ER_model_detailed.dot)
 
 The detailed model shows all 14 tables, 69 columns and 19 foreign keys. Each FK row gives its cardinalities in both directions: child to parent, then parent to child. The two warehouse location roles (origin and destination) are separate references. A sale line or disposal record can link to at most one outbound movement through unique indexes. For reuse, a matching handed-over sale and a nonblank evidence reference are required. See the [SQLite schema](database/01_schema.sql) for the conditional checks and triggers.
 
@@ -122,7 +122,11 @@ The fixture tests these booking paths and the five demo transactions. It assumes
 | `02_setup.sql` | Inserts initial reference and inventory data |
 | `03_five_transactions.sql` | Implements five business transactions |
 | `04_proofs.sql` | Contains verification queries |
-| `05_SQL_analyses.sql` | Contains the two SQL analyses |
+| `05_SQL_analyses.sql` | Monthly regional sales, open reservations and warehouse flow reports |
+| `06_architecture_validation.py` | New warehouse functional extensibility test |
+| `07_partner_interface_validation.py` | Material traceability and versioned CSV validation |
+| `08_growth_planning_validation.py` | Six-month three-region scenario and independent SQL expected-value checks |
+| `test_results/` | Saved successful validation logs |
 | `build_db.py` | Builds the SQLite database |
 | `test_db.py` | Runs automated validation tests |
 | `zweitbau.sqlite` | Implemented SQLite database |
@@ -179,17 +183,48 @@ The implementation distinguishes physical stock from active reservations, suppor
 
 ## 8. SQL Analyses for Growth Planning
 
-Two SQL analyses were developed.
+Both implemented queries in [05_SQL_analyses.sql](database/05_SQL_analyses.sql) use the existing 14-table schema. A1 supports market development and A2 supports warehouse and resource planning.
 
-### A1 — Absatz nach Kundenregion
+### A1 — Regionale Absatz- und Nachfrageentwicklung
 
-Reports booked sales quantities by customer region, material, and unit. Comparing equivalent periods across customer regions can help select where to investigate a pilot. The demonstration contains 100 bricks and one window sold to customers in Ostschweiz.
+Six tables: customer, sale, sale position, material position, reservation and reservation position. Monthly booked sales quantities and distinct orders are grouped by customer region, material type and unit. Current active outstanding reservations are shown separately as a snapshot, subtracting all linked partial sales once per reservation position. Cancelled reservations are excluded. Missing sales rows are not forecasts or evidence of absent market demand; zero values in presentation charts denote no recorded sales. Customer region is not necessarily the warehouse region. Unmet inquiries are not recorded.
 
-### A2 — Physischer Bestand nach Lager
+### A2 — Regionale Lagerbestands- und Materialflussentwicklung
 
-Reports current physical stock from recorded warehouse movements. The demonstration shows 375 bricks at Regionallager Ost. The separate availability view `v_verfuegbarkeit` shows 50 reserved and 325 free for batch 102. Physical and free stock, warehouse capacity, and transport costs together help assess which warehouse could supply a pilot.
+Five tables: warehouse movement, storage location, warehouse, region and material position. Monthly external receipts, sales dispatches, disposals and transfers are separately aggregated. Net change and cumulative physical inventory are calculated, and months without activity are carried forward for observed warehouse/material/unit combinations until the last recorded movement month. The latest month is the available data state, not necessarily a completed calendar month. Distinct movement counts measure recorded workload per warehouse/material/month; counts across warehouses are not additive for inter-warehouse transfers. Physical stock does not equal free stock; the separate availability view tracks material-level commitments. Capacity utilisation and staffing needs cannot be measured directly from the recorded quantities.
 
-The demonstration has one region and one warehouse. In [process 3](diagrams/EPC_process_3.png), the management decision is to gather comparative data. The SQL in [05_SQL_analyses.sql](database/05_SQL_analyses.sql) covers all booked sales and current physical stock. Monthly reporting and historical snapshots are future requirements.
+### Original fixture
+
+| Report | Result |
+|---|---|
+| A1 November 2026 | Ostschweiz: 100 bricks and one window sold; current open brick reservations: 50 |
+| A2 October / November 2026 | Regionallager Ost: 500 / 375 bricks; one / zero windows |
+| Availability of batch 102 | 375 physical, 50 reserved, 325 free |
+
+See [verified baseline SQL output](database/test_results/sql_analysis_results.txt).
+
+### Six-month growth-planning scenario (fictional)
+
+Run from the repository root:
+
+```sh
+python3 database/08_growth_planning_validation.py
+```
+
+The script reads the original database in read-only mode and adds fictional records to an in-memory copy. It models January–June 2027, three regions and 27 additional projects (2, 3, 4, 5, 6, 7 per month), each supplying 100 bricks. These are illustrative assumptions, not case-provided forecasts. It executes both unchanged queries and compares every output row with independently calculated expectations.
+
+| Region | Sales Jan–Jun | Open reservations at scenario data state | June physical stock |
+|---|---:|---:|---:|
+| Ostschweiz | 260 | 115 | 1340 |
+| Westschweiz | 385 | 45 | 480 |
+| Zentralschweiz | 75 | 25 | 400 |
+| Total | 720 | 185 | 2220 |
+
+All quantities refer to bricks; open reservations include 50 from the original fixture. Opening stock 375 + receipts 2700 - sales 720 - disposals 135 = ending stock 2220. Transfers net to zero at company level.
+
+A1 suggests investigating West's market potential; A2 suggests investigating East's accumulating inventory, procurement policy, storage requirements and possible redistribution. A combined management decision is to commission further evidence before investment, not to approve expansion on fictional data. The [management eEPK](diagrams/business_processes/03_managementinformationsversorgung.svg) documents this process.
+
+The [saved growth-planning log](database/test_results/growth_planning_validation.txt) confirms every expected row, reconciliation, unchanged schema, integrity, foreign keys and unchanged original database SHA-256.
 
 ## 9. Enterprise Architecture Principles
 
@@ -201,9 +236,24 @@ Three architecture risks were identified for Zweitbau's planned expansion.
 | Complex integration with external partners | Standardised interfaces and loose coupling |
 | Limited scalability | Modular and extensible system architecture |
 
-These principles provide guidelines for the company's future IT architecture.
+The proposed principles follow VL05 slide 52 (Rationale, Statement, Implication, Key Action, Measure). Responsibilities and measures are proposed governance arrangements.
 
-They represent proposed architectural decisions, not features fully implemented in the SQLite prototype.
+| Principle | Functional evidence | Proposed owner / measure |
+|---|---|---|
+| Shared data model and persistent IDs | Transfer 10 bricks of batch 102 from East to West; identity and provenance unchanged, duplicate ID rejected | Data management / zero ID collisions |
+| Versioned standard interfaces | Fictional CSV v1: valid record accepted, unknown ID and missing status rejected; all 3 expected decisions correct | IT and quality assurance / share of partner records imported without correction |
+| Modular, configurable architecture | West warehouse integrated without schema or SQL modifications during test; extended A1 reports 8 sold and 4 open, A2 reports 40 received, 8 dispatched, 32 stock and 2 movements | IT architecture / zero core schema changes |
+
+```sh
+python3 database/06_architecture_validation.py
+python3 database/07_partner_interface_validation.py
+```
+
+See [architecture log](database/test_results/architecture_validation.txt) and [partner interface log](database/test_results/partner_interface_validation.txt). The CSV acceptance rate 1/3 is a deliberately synthetic test result, not a measured real partner KPI. The architecture tests establish functional extensibility, not independent deployable modules, production integration, throughput, concurrency or recovery.
+
+## 10. Verification of AI-assisted outputs (Aufgabe 7c)
+
+The project checks process logic, ER cardinalities against SQLite foreign keys, booking constraints through boundary cases, and SQL outputs through independent expected values. The growth scenario additionally verifies partial sales, cancelled reservations, transfer accounting, inactive months and cumulative stock reconciliation. These are reproducible technical checks; they do not establish the validity of fictional business assumptions or replace personal reflection on AI usage.
 
 
 ## 11. Project Limitations

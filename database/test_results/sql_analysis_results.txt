@@ -1,0 +1,11 @@
+zeitraum  kundenregion  materialart  einheit  absatz  verkaeufe  offen_reserviert
+--------  ------------  -----------  -------  ------  ---------  ----------------
+2026-11   Ostschweiz    Backsteine   Stueck   100.0   1                          
+2026-11   Ostschweiz    Fenster      Stueck   1.0     1                          
+AKTUELL   Ostschweiz    Backsteine   Stueck                      50.0            
+monat    lagerregion  lager              materialart  einheit  wareneingang  verkaufsauslagerung  entsorgung  umlagerung_ein  umlagerung_aus  nettoveraenderung  monatsendbestand  anzahl_lagerbewegungen
+-------  -----------  -----------------  -----------  -------  ------------  -------------------  ----------  --------------  --------------  -----------------  ----------------  ----------------------
+2026-10  Ostschweiz   Regionallager Ost  Backsteine   Stueck   500.0         0                    0           0               0               500.0              500.0             1                     
+2026-10  Ostschweiz   Regionallager Ost  Fenster      Stueck   1.0           0                    0           0               0               1.0                1.0               1                     
+2026-11  Ostschweiz   Regionallager Ost  Backsteine   Stueck   0             100.0                25.0        0               0               -125.0             375.0             2                     
+2026-11  Ostschweiz   Regionallager Ost  Fenster      Stueck   0             1.0                  0           0               0               -1.0               0.0               1                     

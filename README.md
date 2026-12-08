@@ -157,6 +157,8 @@ The disposal demonstration uses batch 102 at B-01. GV5 books 25 bricks. After al
 
 To regenerate the repository's SQLite file from the source scripts, run `python3 database/build_db.py`.
 
+**Reproducibility warning:** this command deletes and replaces `database/zweitbau.sqlite`. Reproducibility is checked at the schema and logical-data level, not by requiring byte-identical SQLite files across rebuilds or SQLite versions. Use `python3 database/test_db.py` for non-destructive validation and inspect `git status` before committing a regenerated binary. The SHA-256 checks in the scenario scripts verify that their own runs leave the original file unchanged.
+
 ## 7. Five Business Transactions
 
 The database demonstrates Process 2 using fictional test data.
@@ -220,7 +222,7 @@ The script reads the original database in read-only mode and adds fictional reco
 | Zentralschweiz | 75 | 25 | 400 |
 | Total | 720 | 185 | 2220 |
 
-All quantities refer to bricks; open reservations include 50 from the original fixture. Opening stock 375 + receipts 2700 - sales 720 - disposals 135 = ending stock 2220. Transfers net to zero at company level.
+All quantities refer to bricks; open reservations include 50 from the original fixture. Opening physical stock 375 + receipts 2700 - sales 720 - physical disposals 135 = physical ending stock 2220. The 135 newly outstanding reservations are a separate quantity; including 50 from the baseline gives 185 open commitments and 2035 physically free bricks in this scenario. Transfers net to zero at company level.
 
 A1 suggests investigating West's market potential; A2 suggests investigating East's accumulating inventory, procurement policy, storage requirements and possible redistribution. A combined management decision is to commission further evidence before investment, not to approve expansion on fictional data. The [management eEPK](diagrams/business_processes/03_managementinformationsversorgung.svg) documents this process.
 

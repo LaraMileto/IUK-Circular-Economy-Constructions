@@ -144,11 +144,12 @@ with closing(sqlite3.connect(source.as_uri()+"?mode=ro",uri=True)) as original, 
             tin = (5 if region==0 else 10 if region==1 else 0) if month==3 else 0
             tout = 15 if month==3 and region==0 else 0
             transfer_count = (2 if region==0 else 1 if region==1 else 0) if month==3 else 0
-            net = 100*n-sold-5*n+tin-tout
+            disposed = 5*n  # Physical disposal, NOT open reservations.
+            net = 100*n-sold-disposed+tin-tout
             balances[region] += net
             if seen[region]:
                 expected_stock.append((period,REGIONS[region],WAREHOUSES[region],"Backsteine","Stueck",
-                    100*n,sold,5*n,tin,tout,net,balances[region],3*n+extra_sale+transfer_count))
+                    100*n,sold,disposed,tin,tout,net,balances[region],3*n+extra_sale+transfer_count))
         expected_stock.append((period,REGIONS[0],WAREHOUSES[0],"Fenster","Stueck",0,0,0,0,0,0,0,0))
     expected_sales.extend(("AKTUELL",REGIONS[i],"Backsteine","Stueck",None,None,reservations[i]) for i in range(3))
     check(sales, sorted(expected_sales,key=lambda r:r[:4]),"A1 all rows match independent expectations")

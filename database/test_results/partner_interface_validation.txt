@@ -1,0 +1,9 @@
+PASS | Principle 1: material ID and provenance unchanged: (102, 1, 1)
+PASS | Transfer: [('B-01', 365.0), ('W-01', 10.0)]
+PASS | Duplicate material ID rejected: UNIQUE constraint failed: materialposition.material_id
+PASS | Testpartner A accepted
+PASS | Testpartner B rejected: FOREIGN KEY constraint failed
+PASS | Testpartner C rejected: Pflichtfeld fehlt oder Format ungueltig
+PASS | Synthetic import rate: 1/3 = 33.3%
+PASS | Schema, integrity, foreign keys and original file verified.
+Scope: synthetic functional test, not a real partner pilot.

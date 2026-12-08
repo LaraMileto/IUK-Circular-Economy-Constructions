@@ -52,10 +52,16 @@ def verify_demo(connection):
     """).fetchone() == (14,)
     sales, inventory = query_results(connection, '05_SQL_analyses.sql')
     assert sales == [
-        ('Ostschweiz', 'Backsteine', 'Stueck', 100, 1),
-        ('Ostschweiz', 'Fenster', 'Stueck', 1, 1),
+        ('2026-11', 'Ostschweiz', 'Backsteine', 'Stueck', 100, 1, None),
+        ('2026-11', 'Ostschweiz', 'Fenster', 'Stueck', 1, 1, None),
+        ('AKTUELL', 'Ostschweiz', 'Backsteine', 'Stueck', None, None, 50),
     ], sales
-    assert inventory == [('Ostschweiz', 'Regionallager Ost', 'Backsteine', 'Stueck', 375)], inventory
+    assert inventory == [
+        ('2026-10','Ostschweiz','Regionallager Ost','Backsteine','Stueck',500,0,0,0,0,500,500,1),
+        ('2026-10','Ostschweiz','Regionallager Ost','Fenster','Stueck',1,0,0,0,0,1,1,1),
+        ('2026-11','Ostschweiz','Regionallager Ost','Backsteine','Stueck',0,100,25,0,0,-125,375,2),
+        ('2026-11','Ostschweiz','Regionallager Ost','Fenster','Stueck',0,1,0,0,0,-1,0,1),
+    ], inventory
 
 
 def expect_rejection(connection, sql, reason, parameters=()):

@@ -50,11 +50,16 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
     check(db.execute("PRAGMA foreign_key_check").fetchall(), [], "Baseline foreign keys")
     check(availability(db, 102), (375, 50, 325), "Ost baseline")
     baseline_reports = analyses(db)
-    check(baseline_reports, [
-        [("Ostschweiz", "Backsteine", "Stueck", 100, 1),
-         ("Ostschweiz", "Fenster", "Stueck", 1, 1)],
-        [("Ostschweiz", "Regionallager Ost", "Backsteine", "Stueck", 375)]
-    ], "Baseline SQL reports")
+    check(baseline_reports, [[
+        ('2026-11', 'Ostschweiz', 'Backsteine', 'Stueck', 100, 1, None),
+        ('2026-11', 'Ostschweiz', 'Fenster', 'Stueck', 1, 1, None),
+        ('AKTUELL', 'Ostschweiz', 'Backsteine', 'Stueck', None, None, 50),
+    ], [
+        ('2026-10','Ostschweiz','Regionallager Ost','Backsteine','Stueck',500,0,0,0,0,500,500,1),
+        ('2026-10','Ostschweiz','Regionallager Ost','Fenster','Stueck',1,0,0,0,0,1,1,1),
+        ('2026-11','Ostschweiz','Regionallager Ost','Backsteine','Stueck',0,100,25,0,0,-125,375,2),
+        ('2026-11','Ostschweiz','Regionallager Ost','Fenster','Stueck',0,1,0,0,0,-1,0,1),
+    ]], "Baseline SQL reports")
 
     # All data are fictional. IDs and dates are test fixture choices.
     with db:
@@ -85,13 +90,18 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
         """).fetchone(), (32,), "W-01 physical stock")
     sales, inventory = analyses(db)
     check(sales, [
-        ("Ostschweiz","Backsteine","Stueck",100,1),
-        ("Ostschweiz","Fenster","Stueck",1,1),
-        ("Westschweiz","Backsteine","Stueck",8,1)
+        ('2026-11','Ostschweiz','Backsteine','Stueck',100,1,None),
+        ('2026-11','Ostschweiz','Fenster','Stueck',1,1,None),
+        ('2026-11','Westschweiz','Backsteine','Stueck',8,1,None),
+        ('AKTUELL','Ostschweiz','Backsteine','Stueck',None,None,50),
+        ('AKTUELL','Westschweiz','Backsteine','Stueck',None,None,4),
     ], "A1 unchanged SQL")
     check(inventory, [
-        ("Ostschweiz","Regionallager Ost","Backsteine","Stueck",375),
-        ("Westschweiz","Regionallager West","Backsteine","Stueck",32)
+        ('2026-10','Ostschweiz','Regionallager Ost','Backsteine','Stueck',500,0,0,0,0,500,500,1),
+        ('2026-10','Ostschweiz','Regionallager Ost','Fenster','Stueck',1,0,0,0,0,1,1,1),
+        ('2026-11','Ostschweiz','Regionallager Ost','Backsteine','Stueck',0,100,25,0,0,-125,375,2),
+        ('2026-11','Ostschweiz','Regionallager Ost','Fenster','Stueck',0,1,0,0,0,-1,0,1),
+        ('2026-11','Westschweiz','Regionallager West','Backsteine','Stueck',40,8,0,0,0,32,32,2),
     ], "A2 unchanged SQL")
     after = schema(db)
     changes = set(before).symmetric_difference(after)

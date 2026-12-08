@@ -1,0 +1,9 @@
+Created /private/var/folders/xc/v09c66cx1rb50f6bqk87k7th0000gn/T/zweitbau-verify-wn_gykee/database/zweitbau.sqlite
+Material | Physical | Open reservations | Available to promise
+Fenster | 0.0 | 0 | 0.0
+Backsteine | 375.0 | 50.0 | 325.0
+Integrity check: OK; foreign keys: OK
+GV5: 25 accepted at B-01. Boundary: 325 accepted, 326 rejected (Entsorgung wuerde reservierten Bestand verbrauchen).
+After rollback: 375 physical, 50 reserved, 325 free.
+PASS: scratch rebuild and shipped database agree. Five business cases and two SQL reports verified.
+STEP 2 PASSED: latest inspection, partial receipt, whole items and independently evidenced reuse

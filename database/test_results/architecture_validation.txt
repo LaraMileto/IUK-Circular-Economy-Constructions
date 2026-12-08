@@ -1,0 +1,17 @@
+PASS | Baseline integrity: ('ok',)
+PASS | Baseline foreign keys: []
+PASS | Ost baseline: (375.0, 50.0, 325.0)
+PASS | Baseline SQL reports: [[('Ostschweiz', 'Backsteine', 'Stueck', 100.0, 1), ('Ostschweiz', 'Fenster', 'Stueck', 1.0, 1)], [('Ostschweiz', 'Regionallager Ost', 'Backsteine', 'Stueck', 375.0)]]
+PASS | West after receipt: (40.0, 0, 40.0)
+PASS | West after reservation: (40.0, 12.0, 28.0)
+PASS | West after partial sale: (32.0, 4.0, 28.0)
+PASS | Ost unchanged: (375.0, 50.0, 325.0)
+PASS | W-01 physical stock: (32.0,)
+PASS | A1 unchanged SQL: [('Ostschweiz', 'Backsteine', 'Stueck', 100.0, 1), ('Ostschweiz', 'Fenster', 'Stueck', 1.0, 1), ('Westschweiz', 'Backsteine', 'Stueck', 8.0, 1)]
+PASS | A2 unchanged SQL: [('Ostschweiz', 'Regionallager Ost', 'Backsteine', 'Stueck', 375.0), ('Westschweiz', 'Regionallager West', 'Backsteine', 'Stueck', 32.0)]
+PASS | Schema differences: 0
+PASS | Final integrity: ('ok',)
+PASS | Final foreign keys: []
+PASS | Original SQLite SHA-256 unchanged: aaa0b5edd207030651105d6d674fe27fe5db72f06d21eede15238326de8993ed
+PASS | Regionallager West: functional extensibility verified.
+Scope: functional test only; no load, concurrency or recovery testing.

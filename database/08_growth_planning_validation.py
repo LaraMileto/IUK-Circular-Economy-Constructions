@@ -97,7 +97,7 @@ with closing(sqlite3.connect(source.as_uri()+"?mode=ro",uri=True)) as original, 
             db.execute("INSERT INTO region VALUES (?,?)",(i+1,REGIONS[i]))
             db.execute("INSERT INTO lager VALUES (?,?,?)",(i+1,i+1,WAREHOUSES[i]))
             db.execute("INSERT INTO lagerplatz VALUES (?,?,?)",(PLACES[i],i+1,("W-01","Z-01")[i-1]))
-            db.execute("INSERT INTO kunde VALUES (?,?,'HANDWERK',?)",(CUSTOMERS[i],f"Fiktiver Kunde {REGIONS[i]}",REGIONS[i]))
+            db.execute("INSERT INTO kunde VALUES (?,?,'HANDWERK',?)",(CUSTOMERS[i],f"Fiktiver Kunde {REGIONS[i]}",i+1))
         # A second place in East permits a within-warehouse transfer test.
         db.execute("INSERT INTO lagerplatz VALUES (5,1,'B-02')")
         serial = 0

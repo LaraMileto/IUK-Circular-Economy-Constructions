@@ -36,7 +36,7 @@ class PreReceiptDisposal(unittest.TestCase):
         self.receive(400)
         self.assertEqual(self.availability(),(400,400,400,0))
     def test_uncovered_commitment(self):
-        self.db.execute("INSERT INTO reservierungsposition VALUES (1,1,1,450)")
+        self.db.execute("INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (1,1,1,450)")
         self.dispose(100)
         self.assertEqual(self.availability(),(400,0,0,50))
     def test_excess_disposal_rejected(self):

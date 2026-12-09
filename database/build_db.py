@@ -13,6 +13,8 @@ with sqlite3.connect(target) as conn:
     integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
     fk_errors = conn.execute("PRAGMA foreign_key_check").fetchall()
     assert integrity == "ok" and not fk_errors, (integrity, fk_errors)
+    deviations = conn.execute("SELECT * FROM v_buchungsabweichungen").fetchall()
+    assert not deviations, deviations
     print(f"Created {target}")
     print("Material | Physical | Open reservations | Available to promise")
     for record in conn.execute("SELECT materialart, physischer_bestand, offen_reserviert, frei_verfuegbar FROM v_verfuegbarkeit ORDER BY material_id"):

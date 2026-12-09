@@ -29,19 +29,19 @@
         <mxCell id="2Acontextbg1" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="785" y="209.8" width="440" height="41" />
         </mxCell>
-        <mxCell id="2Acontext1" value="F1  Vertrieb&lt;br&gt;Kunde · Materialbedarf † · Wunschtermin †" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="2Acontext1" value="F1  Vertrieb&lt;br&gt;Kunde · Region · Materialbedarf † · Wunschdatum" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="793" y="212.8" width="423" height="36" />
         </mxCell>
         <mxCell id="2Acontextbg2" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="785" y="254.8" width="440" height="41" />
         </mxCell>
-        <mxCell id="2Acontext2" value="F2  Vertrieb / Lager&lt;br&gt;Prüfung · Materialposition · v_verfuegbarkeit" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="2Acontext2" value="F2  Vertrieb / Lager&lt;br&gt;Prüfung · erwarteter Termin · v_verfuegbarkeit" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="793" y="257.8" width="423" height="36" />
         </mxCell>
         <mxCell id="2Acontextbg3" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="785" y="299.8" width="440" height="41" />
         </mxCell>
-        <mxCell id="2Acontext3" value="F3  Vertrieb&lt;br&gt;Reservierung · Reservierungsposition" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="2Acontext3" value="F3  Vertrieb&lt;br&gt;Reservierung · Position · Wunschlieferdatum" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="793" y="302.8" width="423" height="36" />
         </mxCell>
         <mxCell id="2Acontextbg4" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
@@ -131,7 +131,7 @@
         <mxCell id="2Ccontextbg5" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="785" y="2592.7" width="440" height="41" />
         </mxCell>
-        <mxCell id="2Ccontext5" value="F5  Vertrieb / Lager&lt;br&gt;Fehlermeldung · Übergabebeleg †" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="2Ccontext5" value="F5  Vertrieb / Lager&lt;br&gt;Rollback · Fehlermeldung · Übergabebeleg †" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="793" y="2595.7" width="423" height="36" />
         </mxCell>
         <mxCell id="2Drule" value="" vertex="1" parent="1" style="fillColor=#d8e6e1;strokeColor=none;">
@@ -197,13 +197,13 @@
         <mxCell id="2Econtextbg3" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="785" y="4074.7" width="440" height="41" />
         </mxCell>
-        <mxCell id="2Econtext3" value="F3  Lager / Entsorger&lt;br&gt;Entsorgungsauftrag † · Ziel · Nachweis" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="2Econtext3" value="F3  Lager / Entsorger&lt;br&gt;Entsorgungsauftrag † · Ziel · Pflichtnachweis" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="793" y="4077.7" width="423" height="36" />
         </mxCell>
         <mxCell id="2Econtextbg4" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="785" y="4119.7" width="440" height="41" />
         </mxCell>
-        <mxCell id="2Econtext4" value="F4  Lagerpersonal&lt;br&gt;Verwertung ENTSORGUNG · Lagerbewegung" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="2Econtext4" value="F4  Lagerpersonal&lt;br&gt;ENTSORGUNG · Lagerbewegung · Transaktion" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="793" y="4122.7" width="423" height="36" />
         </mxCell>
         <mxCell id="2Econtextbg5" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
@@ -233,7 +233,7 @@
         <mxCell id="2Ae" value="Bedarf reservierbar" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="71.85" y="716.0500000000001" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="2Af" value="F3&lt;br&gt;Menge verbindlich&lt;br&gt;reservieren" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="2Af" value="F3&lt;br&gt;Menge und Wunschdatum&lt;br&gt;reservieren" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="71.85" y="809.5500000000001" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="2Az" value="XOR" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.2;ellipse;fontStyle=1;">
@@ -311,7 +311,7 @@
         <mxCell id="2Cc" value="Übergabemenge bestätigt" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="296.25" y="2509.95" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="2Cd" value="F2&lt;br&gt;Verkauf und Abgang&lt;br&gt;buchen, offenen Rest&lt;br&gt;ermitteln" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="2Cd" value="F2&lt;br&gt;Verkauf und Abgang atomar&lt;br&gt;buchen, offenen Rest&lt;br&gt;ermitteln" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="296.25" y="2603.45" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="2Cx" value="XOR" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.2;ellipse;fontStyle=1;">
@@ -401,7 +401,7 @@
         <mxCell id="2Eg" value="Abgabe und Ziel&lt;br&gt;dokumentiert" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="209.35" y="4620.75" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="2Eh" value="F4&lt;br&gt;Entsorgung und&lt;br&gt;Lagerabgang gemeinsam&lt;br&gt;buchen" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="2Eh" value="F4&lt;br&gt;Entsorgung und&lt;br&gt;Lagerabgang atomar&lt;br&gt;buchen" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="209.35" y="4714.25" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="2Ei" value="Entsorgung und Bestand&lt;br&gt;verbucht" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">

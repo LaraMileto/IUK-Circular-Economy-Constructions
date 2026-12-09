@@ -160,14 +160,17 @@ WITH mengen AS (
 ), planung AS (
   SELECT mengen.*,
     CASE WHEN freigegeben=0 THEN 0
-         WHEN wareneingang_erfolgt=0 THEN anfangsmenge ELSE physischer_bestand END AS planbare_menge
+         WHEN wareneingang_erfolgt=0 THEN MAX(anfangsmenge - COALESCE((
+           SELECT SUM(v.menge) FROM verwertung v
+           WHERE v.material_id=mengen.material_id AND v.art='ENTSORGUNG'
+           AND NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verwertung_id=v.verwertung_id)
+         ),0),0) ELSE physischer_bestand END AS planbare_menge
   FROM mengen
 )
 SELECT planung.*,
   MAX(planbare_menge - offen_reserviert,0) AS frei_verfuegbar,
   MAX(physischer_bestand - offen_reserviert,0) AS physisch_frei,
-  CASE WHEN wareneingang_erfolgt=1 THEN MAX(offen_reserviert - physischer_bestand,0)
-       ELSE 0 END AS ungedeckte_reservierungsmenge
+  MAX(offen_reserviert - CASE WHEN wareneingang_erfolgt=1 THEN physischer_bestand ELSE planbare_menge END,0) AS ungedeckte_reservierungsmenge
 FROM planung;
 
 -- Require documented reuse suitability before a reservation (including pre-arrival).
@@ -247,7 +250,11 @@ WHEN NEW.bewegungstyp='EINLAGERUNG'
 BEGIN
  SELECT CASE WHEN NEW.menge + COALESCE((SELECT SUM(menge) FROM lagerbewegung
    WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG'),0) >
-   (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id) + 0.000001
+   (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id)
+   - COALESCE((SELECT SUM(v.menge) FROM verwertung v
+      WHERE v.material_id=NEW.material_id AND v.art='ENTSORGUNG'
+      AND NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verwertung_id=v.verwertung_id)),0)
+   + 0.000001
  THEN RAISE(ABORT,'Einlagerung uebersteigt katalogisierte Anfangsmenge') END;
 END;
 
@@ -393,4 +400,13 @@ BEGIN
  ) > (
     SELECT b.menge FROM lagerbewegung b WHERE b.verk_position_id=NEW.verk_position_id
  ) + 0.000001 THEN RAISE(ABORT,'Wiederverwendung uebersteigt uebergebene Menge') END;
+END;
+
+-- Before first receipt, disposal reduces the catalogue quantity, not warehouse stock.
+-- After receipt, disposal and its outbound movement must be booked atomically.
+CREATE TRIGGER trg_entsorgung_vor_einlagerung BEFORE INSERT ON verwertung
+WHEN NEW.art='ENTSORGUNG' AND NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG')
+BEGIN
+ SELECT CASE WHEN NEW.menge + COALESCE((SELECT SUM(menge) FROM verwertung WHERE material_id=NEW.material_id AND art='ENTSORGUNG'),0) > (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id) + 0.000001
+ THEN RAISE(ABORT,'Entsorgung uebersteigt katalogisierte Anfangsmenge') END;
 END;

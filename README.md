@@ -131,7 +131,7 @@ The fixture tests these booking paths and the five demo transactions. It assumes
 | `test_results/` | All six locally verified validation logs have been synchronized and checked against the prepared package |
 | `build_db.py` | Builds the SQLite database |
 | `test_db.py` | Runs automated validation tests |
-| `zweitbau.sqlite` | Checked-in baseline database; validated rebuilt binary remains pending upload |
+| `zweitbau.sqlite` | Validated rebuilt SQLite binary; exact file match verified |
 
 All database files are located in the `database/` directory.
 
@@ -174,7 +174,7 @@ python3 database/07_partner_interface_validation.py
 python3 database/08_growth_planning_validation.py
 ```
 
-The [local validation record](docs/runtime_validation.md) reports 43/43 regression tests passing, the original validation script passing, and all three architecture/growth scripts passing, including eight expected interface decisions. **As of 9 December 2026, these results concern the locally rebuilt snapshot, not the older checked-in binary.** All six validation logs and the regenerated detailed SVG are synchronized. The presentation, regenerated ER PNG and validated SQLite binary remain pending upload to this branch. Rebuild before testing the revised source. Consult the [upload manifest](docs/final_upload_manifest.md) for exact filenames and SHA-256 checksums.
+The [local validation record](docs/runtime_validation.md) reports 43/43 regression tests passing, the original validation script passing, and all three architecture/growth scripts passing, including eight expected interface decisions. As of 9 December 2026, the validated SQLite binary, all six logs, both detailed ER exports, corrected simplified ER diagram and [final presentation](presentation/Zweitbau_CaseC_declaration_corrected.pptx) have been synchronized and verified by Git blob hashes against the local artifacts. The test results refer to the local execution; the remote hash check is not a new test run. Rebuild before testing the revised source. Consult the [upload manifest](docs/final_upload_manifest.md) for exact filenames and SHA-256 checksums.
 
 ## 7. Five Business Transactions
 

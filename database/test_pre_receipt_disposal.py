@@ -17,7 +17,7 @@ class PreReceiptDisposal(unittest.TestCase):
         INSERT INTO region VALUES (1,'Ost');
         INSERT INTO lager VALUES (1,1,'Testlager');
         INSERT INTO lagerplatz VALUES (1,1,'A');
-        INSERT INTO kunde VALUES (1,'Test','PRIVAT','Ost');
+        INSERT INTO kunde VALUES (1,'Test','PRIVAT',1);
         INSERT INTO reservierung VALUES (1,1,'2027-01-01','AKTIV');
         """)
     def dispose(self, qty):

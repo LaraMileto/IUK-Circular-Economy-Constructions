@@ -41,7 +41,7 @@
         <mxCell id="1Acontextbg3" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="978" y="299.8" width="440" height="41" />
         </mxCell>
-        <mxCell id="1Acontext3" value="F3  Erfassungsteam&lt;br&gt;Materialposition · Erfassungsart · Einheit" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="1Acontext3" value="F3  Erfassungsteam&lt;br&gt;Materialposition · Einheit · homogene Charge" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="986" y="302.8" width="423" height="36" />
         </mxCell>
         <mxCell id="1Brule" value="" vertex="1" parent="1" style="fillColor=#d8e6e1;strokeColor=none;">
@@ -77,7 +77,7 @@
         <mxCell id="1Bcontextbg4" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="978" y="1127.3" width="440" height="41" />
         </mxCell>
-        <mxCell id="1Bcontext4" value="F4  Projektleitung / Entsorger&lt;br&gt;Entsorgungsauftrag † · Verwertung · Nachweis" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="1Bcontext4" value="F4  Projektleitung / Entsorger&lt;br&gt;Verwertung · Pflichtnachweis · Menge" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="986" y="1130.3" width="423" height="36" />
         </mxCell>
         <mxCell id="1Crule" value="" vertex="1" parent="1" style="fillColor=#d8e6e1;strokeColor=none;">
@@ -119,7 +119,7 @@
         <mxCell id="1Ccontextbg5" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="978" y="1788.9" width="440" height="41" />
         </mxCell>
-        <mxCell id="1Ccontext5" value="F5  Projektleitung / Entsorger&lt;br&gt;Verwertung · Nachweis" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="1Ccontext5" value="F5  Projektleitung / Entsorger&lt;br&gt;Verwertung · Pflichtnachweis · Menge" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="986" y="1791.9" width="423" height="36" />
         </mxCell>
         <mxCell id="1Drule" value="" vertex="1" parent="1" style="fillColor=#d8e6e1;strokeColor=none;">
@@ -149,7 +149,7 @@
         <mxCell id="1Dcontextbg3" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="978" y="2502.3" width="440" height="41" />
         </mxCell>
-        <mxCell id="1Dcontext3" value="F3  Logistik / Projektleitung&lt;br&gt;Rückgabebeleg † · Verwertung, falls entsorgt" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="1Dcontext3" value="F3  Logistik / Projektleitung&lt;br&gt;Rückgabebeleg † · Verwertung mit Nachweis" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="986" y="2505.3" width="423" height="36" />
         </mxCell>
         <mxCell id="1Erule" value="" vertex="1" parent="1" style="fillColor=#d8e6e1;strokeColor=none;">
@@ -179,7 +179,7 @@
         <mxCell id="1Econtextbg3" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="978" y="3363.0" width="440" height="41" />
         </mxCell>
-        <mxCell id="1Econtext3" value="F3  Lagerpersonal&lt;br&gt;Lagerbewegung · EINLAGERUNG" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="1Econtext3" value="F3  Lagerpersonal&lt;br&gt;EINLAGERUNG · v_verfuegbarkeit" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="986" y="3366.0" width="423" height="36" />
         </mxCell>
         <mxCell id="1Econtextbg4" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
@@ -203,7 +203,7 @@
         <mxCell id="1Ae" value="Rohkatalog liegt vor" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="111.45000000000002" y="601.5500000000001" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="1Af" value="F3&lt;br&gt;Einzelteil oder Charge&lt;br&gt;bilden und ID vergeben" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="1Af" value="F3&lt;br&gt;Einzelteil / homogene Charge&lt;br&gt;bilden und ID vergeben" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="111.45000000000002" y="695.15" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="1Ag" value="Materialposition&lt;br&gt;identifiziert" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
@@ -338,7 +338,7 @@
         <mxCell id="1Ee" value="Material am Lagerplatz" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="75.15" y="3685.75" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="1Ef" value="F3&lt;br&gt;Ist-Menge als Einlagerung&lt;br&gt;buchen" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="1Ef" value="F3&lt;br&gt;Ist-Menge nach Verlusten&lt;br&gt;buchen" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="75.15" y="3779.25" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="1Eg" value="Physischer Bestand ist&lt;br&gt;erfasst" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">

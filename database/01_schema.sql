@@ -301,6 +301,66 @@ BEGIN
  SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
 END;
 
+-- Piece-count semantics: fractional quantities remain valid for mass/area/volume.
+CREATE TRIGGER trg_reservierungsposition_stueck_insert BEFORE INSERT ON reservierungsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_reservierungsposition_stueck_update BEFORE UPDATE OF material_id, menge ON reservierungsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verkaufsposition_stueck_insert BEFORE INSERT ON verkaufsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verkaufsposition_stueck_update BEFORE UPDATE OF material_id, menge ON verkaufsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_lagerbewegung_stueck_insert BEFORE INSERT ON lagerbewegung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_lagerbewegung_stueck_update BEFORE UPDATE OF material_id, menge ON lagerbewegung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verwertung_stueck_insert BEFORE INSERT ON verwertung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verwertung_stueck_update BEFORE UPDATE OF material_id, menge ON verwertung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_material_stueck_insert BEFORE INSERT ON materialposition
+WHEN NEW.einheit='Stueck' AND NEW.anfangsmenge <> CAST(NEW.anfangsmenge AS INTEGER)
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+CREATE TRIGGER trg_material_stueck_update BEFORE UPDATE OF einheit, anfangsmenge ON materialposition
+WHEN NEW.einheit='Stueck' AND NEW.anfangsmenge <> CAST(NEW.anfangsmenge AS INTEGER)
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
 -- A confirmed installation can refer only to a handed-over sale of the same
 -- material. Multiple confirmations may split up that quantity.
 CREATE TRIGGER trg_wiederverwendung_insert AFTER INSERT ON verwertung

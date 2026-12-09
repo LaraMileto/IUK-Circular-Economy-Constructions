@@ -67,6 +67,7 @@ CREATE TABLE reservierungsposition (
   reservierung_id INTEGER NOT NULL REFERENCES reservierung(reservierung_id),
   material_id INTEGER NOT NULL REFERENCES materialposition(material_id),
   menge REAL NOT NULL CHECK(menge > 0),
+  wunschlieferdatum TEXT CHECK(wunschlieferdatum IS NULL OR (date(wunschlieferdatum,'+0 days') IS NOT NULL AND date(wunschlieferdatum,'+0 days')=wunschlieferdatum)),
   UNIQUE(reservierung_id, material_id)
 );
 CREATE TABLE verkauf (
@@ -409,4 +410,18 @@ WHEN NEW.art='ENTSORGUNG' AND NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE mate
 BEGIN
  SELECT CASE WHEN NEW.menge + COALESCE((SELECT SUM(menge) FROM verwertung WHERE material_id=NEW.material_id AND art='ENTSORGUNG'),0) > (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id) + 0.000001
  THEN RAISE(ABORT,'Entsorgung uebersteigt katalogisierte Anfangsmenge') END;
+END;
+
+CREATE TRIGGER trg_wunschlieferdatum_insert BEFORE INSERT ON reservierungsposition
+WHEN NEW.wunschlieferdatum IS NOT NULL
+BEGIN
+ SELECT CASE WHEN NEW.wunschlieferdatum < (SELECT datum FROM reservierung WHERE reservierung_id=NEW.reservierung_id) THEN RAISE(ABORT,'Wunschlieferdatum liegt vor Reservierung') END;
+ SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG') AND NOT EXISTS (SELECT 1 FROM materialposition WHERE material_id=NEW.material_id AND erwartet_verfuegbar_ab IS NOT NULL AND date(erwartet_verfuegbar_ab,'+0 days')=erwartet_verfuegbar_ab AND erwartet_verfuegbar_ab <= NEW.wunschlieferdatum) THEN RAISE(ABORT,'Wunschlieferdatum nicht durch erwartete Verfuegbarkeit gedeckt') END;
+END;
+
+CREATE TRIGGER trg_wunschlieferdatum_update BEFORE UPDATE OF material_id, reservierung_id, wunschlieferdatum ON reservierungsposition
+WHEN NEW.wunschlieferdatum IS NOT NULL
+BEGIN
+ SELECT CASE WHEN NEW.wunschlieferdatum < (SELECT datum FROM reservierung WHERE reservierung_id=NEW.reservierung_id) THEN RAISE(ABORT,'Wunschlieferdatum liegt vor Reservierung') END;
+ SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG') AND NOT EXISTS (SELECT 1 FROM materialposition WHERE material_id=NEW.material_id AND erwartet_verfuegbar_ab IS NOT NULL AND date(erwartet_verfuegbar_ab,'+0 days')=erwartet_verfuegbar_ab AND erwartet_verfuegbar_ab <= NEW.wunschlieferdatum) THEN RAISE(ABORT,'Wunschlieferdatum nicht durch erwartete Verfuegbarkeit gedeckt') END;
 END;

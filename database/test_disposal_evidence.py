@@ -35,7 +35,7 @@ class DisposalEvidence(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT planbare_menge FROM v_verfuegbarkeit WHERE material_id=1").fetchone()[0],475)
     def test_evidence_removal_rejected(self):
         self.dispose('DEMO-001')
-        with self.assertRaisesRegex(sqlite3.IntegrityError,'entsorgung_mit_nachweis'):
+        with self.assertRaisesRegex(sqlite3.IntegrityError,'unveraenderlich'):
             self.db.execute("UPDATE verwertung SET nachweis=NULL WHERE verwertung_id=1")
     def test_post_receipt_traceability(self):
         self.db.execute("INSERT INTO lagerbewegung (material_id,nach_platz_id,datum,menge,bewegungstyp) VALUES (1,1,'2027-01-01',500,'EINLAGERUNG')")

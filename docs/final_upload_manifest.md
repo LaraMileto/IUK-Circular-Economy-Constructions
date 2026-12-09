@@ -4,7 +4,7 @@
 
 Dieses Manifest dokumentiert die lokal vorbereiteten **zehn Dateien** aus `Zweitbau_final_GitHub_upload.zip`. Die Hashes sind SHA-256 des *Inhalts* jeder Datei. Das Manifest bedeutet **nicht**, dass die Dateien bereits auf GitHub liegen. Der direkte Transfer der lokalen Binärdateien war über den derzeit verfügbaren GitHub-Konnektor nicht möglich.
 
-**Synchronisierungsstand:** Fünf Protokolle wurden inzwischen über den GitHub-Konnektor direkt aktualisiert: `database_validation.txt`, `regression_tests.txt`, `partner_interface_validation.txt`, `sql_analysis_results.txt` und `architecture_validation.txt`. Noch ausstehend sind `growth_planning_validation.txt`, die PowerPoint, die zwei ER-Exporte und die SQLite-Binärdatei. Die SHA-256-Werte der lokal vorbereiteten Dateien sind weiterhin unten dokumentiert.
+**Synchronisierungsstand:** Alle **sechs Protokolle** und der detaillierte **SVG-ER-Export** wurden über die GitHub-Verbindung synchronisiert und über den Git-Blob-SHA-1 exakt mit den lokal vorbereiteten Dateien abgeglichen. **Nur noch drei Binärdateien aus diesem Paket stehen aus:** die PowerPoint, das ER-PNG und die SQLite-Datei. Die separat zu kontrollierende vereinfachte ER-Grafik `ER_model.png` ist nicht Bestandteil dieses Pakets. Die SHA-256-Werte aller lokal vorbereiteten Dateien sind weiterhin unten dokumentiert.
 
 | Relativer Repository-Pfad | Bytes | SHA-256 |
 |---|---:|---|

@@ -14,7 +14,8 @@ class PieceQuantities(unittest.TestCase):
         INSERT INTO materialposition (material_id,projekt_id,erfassungsart,materialart,anfangsmenge,einheit)
         VALUES (1,1,'CHARGE','Ziegel',500,'Stueck'),(2,1,'CHARGE','Holz',2.5,'m3');
         INSERT INTO pruefung VALUES (1,1,'2027-01-01','GEEIGNET','UNBEDENKLICH','Test');
-        INSERT INTO kunde VALUES (1,'Test','PRIVAT','Ost');
+        INSERT INTO region VALUES (1,'Ost');
+        INSERT INTO kunde VALUES (1,'Test','PRIVAT',1);
         INSERT INTO reservierung VALUES (1,1,'2027-01-01','AKTIV');
         """)
     def test_fractional_initial_pieces_rejected(self):

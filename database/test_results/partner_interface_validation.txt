@@ -4,6 +4,11 @@ PASS | Duplicate material ID rejected: UNIQUE constraint failed: materialpositio
 PASS | Testpartner A accepted
 PASS | Testpartner B rejected: FOREIGN KEY constraint failed
 PASS | Testpartner C rejected: Pflichtfeld fehlt oder Format ungueltig
+PASS | Invalid interface field rejected: version 2
+PASS | Invalid interface field rejected: pruefdatum 2026-02-30
+PASS | Invalid interface field rejected: pruefdatum 20261109
+PASS | Invalid interface field rejected: ergebnis UNKNOWN
+PASS | Invalid interface field rejected: schadstoffstatus UNKNOWN
 PASS | Synthetic import rate: 1/3 = 33.3%
 PASS | Schema, integrity, foreign keys and original file verified.
 Scope: synthetic functional test, not a real partner pilot.

@@ -108,11 +108,11 @@
 <text x="793.0" y="168.8" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">2A  Anfrage und Reservierung</text>
 <text x="793.0" y="199.8" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
 <text x="793.0" y="224.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Vertrieb</text>
-<text x="793.0" y="240.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Kunde · Materialbedarf † · Wunschtermin †</text>
+<text x="793.0" y="240.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Kunde · Region · Materialbedarf † · Wunschdatum</text>
 <text x="793.0" y="269.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Vertrieb / Lager</text>
-<text x="793.0" y="285.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Prüfung · Materialposition · v_verfuegbarkeit</text>
+<text x="793.0" y="285.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Prüfung · erwarteter Termin · v_verfuegbarkeit</text>
 <text x="793.0" y="314.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Vertrieb</text>
-<text x="793.0" y="330.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Reservierung · Reservierungsposition</text>
+<text x="793.0" y="330.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Reservierung · Position · Wunschlieferdatum</text>
 <text x="793.0" y="359.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Vertrieb / Datenmanagement</text>
 <text x="793.0" y="375.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">SQL-Fehlermeldung · Fehlervermerk †</text>
 <text x="793.0" y="404.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F5  Vertrieb</text>
@@ -139,7 +139,7 @@
 <text x="793.0" y="2562.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Vertrieb</text>
 <text x="793.0" y="2578.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Aktive Reservierung · Offene Restmenge</text>
 <text x="793.0" y="2607.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F5  Vertrieb / Lager</text>
-<text x="793.0" y="2623.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Fehlermeldung · Übergabebeleg †</text>
+<text x="793.0" y="2623.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Rollback · Fehlermeldung · Übergabebeleg †</text>
 <text x="793.0" y="3103.9" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">2D  Wiederverwendung belegen  •  Separater Einstieg</text>
 <text x="793.0" y="3134.9" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
 <text x="793.0" y="3159.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Projektkoordination</text>
@@ -157,9 +157,9 @@
 <text x="793.0" y="4044.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Lagerpersonal</text>
 <text x="793.0" y="4060.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">v_verfuegbarkeit · Lagerbewegung · Platz</text>
 <text x="793.0" y="4089.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Lager / Entsorger</text>
-<text x="793.0" y="4105.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Entsorgungsauftrag † · Ziel · Nachweis</text>
+<text x="793.0" y="4105.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Entsorgungsauftrag † · Ziel · Pflichtnachweis</text>
 <text x="793.0" y="4134.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Lagerpersonal</text>
-<text x="793.0" y="4150.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Verwertung ENTSORGUNG · Lagerbewegung</text>
+<text x="793.0" y="4150.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">ENTSORGUNG · Lagerbewegung · Transaktion</text>
 <text x="793.0" y="4179.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F5  Projektleitung / Lager</text>
 <text x="793.0" y="4195.7" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Sperrgrund † · Reservierung · Bestand</text>
 <polygon points="349.8,227.5 514.4,227.5 535.0,262.2 514.4,296.8 349.8,296.8 329.2,262.2" fill="#fff0d1" stroke="#a96720"/>
@@ -182,7 +182,7 @@
 <text x="174.7" y="755.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Bedarf reservierbar</text>
 <rect x="71.8" y="809.6" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
 <text x="174.7" y="833.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
-<text x="174.7" y="849.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Menge verbindlich</text>
+<text x="174.7" y="849.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Menge und Wunschdatum</text>
 <text x="174.7" y="864.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">reservieren</text>
 <ellipse cx="174.7" cy="919.5" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
 <text x="174.7" y="924.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">XOR</text>
@@ -259,7 +259,7 @@
 <text x="399.1" y="2549.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Übergabemenge bestätigt</text>
 <rect x="296.2" y="2603.4" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
 <text x="399.1" y="2619.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F2</text>
-<text x="399.1" y="2635.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Verkauf und Abgang</text>
+<text x="399.1" y="2635.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Verkauf und Abgang atomar</text>
 <text x="399.1" y="2650.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">buchen, offenen Rest</text>
 <text x="399.1" y="2666.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">ermitteln</text>
 <ellipse cx="399.1" cy="2713.5" rx="25.9" ry="16.5" fill="#ffffff" stroke="#334155"/>
@@ -358,7 +358,7 @@
 <rect x="209.3" y="4714.2" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
 <text x="312.2" y="4730.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F4</text>
 <text x="312.2" y="4746.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Entsorgung und</text>
-<text x="312.2" y="4761.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Lagerabgang gemeinsam</text>
+<text x="312.2" y="4761.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Lagerabgang atomar</text>
 <text x="312.2" y="4777.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">buchen</text>
 <polygon points="280.5,4807.8 445.1,4807.8 465.7,4842.4 445.1,4877.1 280.5,4877.1 260.0,4842.4" fill="#fff0d1" stroke="#a96720"/>
 <text x="362.8" y="4839.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Entsorgung und Bestand</text>

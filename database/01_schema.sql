@@ -37,7 +37,7 @@ CREATE TABLE pruefung (
 );
 CREATE TABLE region (
   region_id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL UNIQUE
+  name TEXT NOT NULL COLLATE NOCASE UNIQUE CHECK(length(trim(name))>0 AND name=trim(name))
 );
 CREATE TABLE lager (
   lager_id INTEGER PRIMARY KEY,
@@ -54,7 +54,7 @@ CREATE TABLE kunde (
   kunde_id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,
   kundentyp TEXT NOT NULL CHECK(kundentyp IN ('BAUHERRSCHAFT','HANDWERK','PRIVAT')),
-  region TEXT NOT NULL
+  region_id INTEGER NOT NULL REFERENCES region(region_id)
 );
 CREATE TABLE reservierung (
   reservierung_id INTEGER PRIMARY KEY,

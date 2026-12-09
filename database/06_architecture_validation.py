@@ -75,7 +75,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
             VALUES (103,3,'2026-11-06',40,'EINLAGERUNG')""")
         check(availability(db, 103), (40, 0, 40), "West after receipt")
         db.execute("INSERT INTO reservierung VALUES (3,3,'2026-11-07','AKTIV')")
-        db.execute("INSERT INTO reservierungsposition VALUES (3,3,103,12)")
+        db.execute("INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (3,3,103,12)")
         check(availability(db, 103), (40, 12, 28), "West after reservation")
         db.execute("INSERT INTO verkauf VALUES (3,3,'2026-11-08')")
         db.execute("INSERT INTO verkaufsposition VALUES (3,3,103,3,8)")

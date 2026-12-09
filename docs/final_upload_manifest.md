@@ -1,14 +1,10 @@
 # Finaler GitHub-Artefaktabgleich – 9. Dezember 2026
 
-**Zielbranch:** `improvement/final`; `main` unverändert lassen.
-
-Dieses Manifest dokumentiert die lokal vorbereiteten **zehn Dateien** aus `Zweitbau_final_GitHub_upload.zip`. Die Hashes sind SHA-256 des *Inhalts* jeder Datei. Das Manifest bedeutet **nicht**, dass die Dateien bereits auf GitHub liegen. Der direkte Transfer der lokalen Binärdateien war über den derzeit verfügbaren GitHub-Konnektor nicht möglich.
-
-**Synchronisierungsstand:** Alle **sechs Protokolle** und der detaillierte **SVG-ER-Export** wurden über die GitHub-Verbindung synchronisiert und über den Git-Blob-SHA-1 exakt mit den lokal vorbereiteten Dateien abgeglichen. **Nur noch drei Binärdateien aus diesem Paket stehen aus:** die PowerPoint, das ER-PNG und die SQLite-Datei. Die separat zu kontrollierende vereinfachte ER-Grafik `ER_model.png` ist nicht Bestandteil dieses Pakets. Die SHA-256-Werte aller lokal vorbereiteten Dateien sind weiterhin unten dokumentiert.
+**Status: 11/11 Artefakte verifiziert.** Branch `improvement/final`, geprüfter Commit `977defe48845d3d93315fe64dab23c798e6d28a3`. Die Git-Blob-SHA-1-Werte stimmen mit den lokal vorbereiteten Dateien überein. Die folgenden SHA-256-Werte dokumentieren die lokalen Originaldateien.
 
 | Relativer Repository-Pfad | Bytes | SHA-256 |
 |---|---:|---|
-| `presentation/Zweitbau_CaseC_final_geprueft.pptx` | 3102345 | `89209323ca3624cbbfafa12680472d9cc8856bb8f833bd1347b90c90fc033bb6` |
+| `presentation/Zweitbau_CaseC_declaration_corrected.pptx` | 3102345 | `89209323ca3624cbbfafa12680472d9cc8856bb8f833bd1347b90c90fc033bb6` |
 | `diagrams/ER_diagram/ER_model_detailed.png` | 847985 | `effc61e173bf45e38960f65bd1a279d58e0c60c84a370ea4c0f164f64faca00c` |
 | `diagrams/ER_diagram/ER_model_detailed.svg` | 75118 | `399607f8d2a79f76f61f5f3d4ff8b258bfaed9ddc9161c1d192a33250c1242b2` |
 | `database/zweitbau.sqlite` | 122880 | `56863644200a9e18947fd3ff453259936ea42569a4d6f295dfae5895fa39910b` |
@@ -18,20 +14,12 @@ Dieses Manifest dokumentiert die lokal vorbereiteten **zehn Dateien** aus `Zweit
 | `database/test_results/regression_tests.txt` | 731 | `7e414b25ff42b634c19b63fafb4cdc672379a8e2e6beb9aae6166cf63d35123a` |
 | `database/test_results/partner_interface_validation.txt` | 845 | `380b5a597a07bfe7067f308facf9a44cc3bbf94fdd55033ada2891999f409d4b` |
 | `database/test_results/architecture_validation.txt` | 2310 | `8dfdd6f3000e332f0c55608f793ff49c6407a33adfaf0ea8996f20005cb06d24` |
+| `diagrams/ER_diagram/ER_model.png` | 114149 | `b92c501ed1c415d9be20d08178a2e84df04e3dae2c6936e8fc474eb1610d545b` |
 
-## Bereits über die GitHub-Verbindung aktualisiert
+## Verbleibende Abgabeschritte
 
-- `docs/ki_reflexion.md`: vom Projektverantwortlichen bestätigte Eigenleistungen, tatsächliches Fehlbeispiel und verwendete Prüfkriterien.
-- `README.md`: KI-Reflexionsstatus, Reproduzierbarkeit und noch ausstehender Dateiabgleich.
+- KI-Deklaration: Sichtbarkeit der ausgeblendeten Folie 34 und formale HSG-Vorgaben prüfen.
+- Persönliche deutsche Audioaufnahme (maximal 15 Minuten) ergänzen.
+- Vor einem Merge in `main` die endgültige Abgabefassung bestätigen.
 
-## Bei der Übernahme prüfen
-
-1. Die zehn Dateien aus der ZIP **in die bestehenden Pfade** des Branches hochladen, nicht die ZIP selbst. Vorhandene Dateien ersetzen, keine doppelte Präsentation anlegen.
-2. Bei Bild- und Binärdateien die obigen SHA-256-Hashes mit den lokal übertragenen Dateien abgleichen.
-3. Prüfen, dass `presentation/Zweitbau_CaseC_final_geprueft.pptx` den Stand **nach** Ergänzung der Folie 34 enthält.
-4. Kontrollieren, ob die vereinfachte ER-Abbildung `diagrams/ER_diagram/ER_model.png` fachlich mit dem aktuellen REGION–KUNDE-Bezug übereinstimmt: Dieses Bild ist **nicht** im zehnteiligen Paket und muss separat geprüft beziehungsweise exportiert werden.
-5. Sich vergewissern, dass `database/test_db.py`, die 43 Regressionstests, `06_architecture_validation.py`, `07_partner_interface_validation.py` und `08_growth_planning_validation.py` mit der übertragenen Datenbank funktionieren.
-6. Status der KI-Deklaration-Folie 34 (versteckt) und persönliche deutsche Audioaufnahme vor der finalen Einreichung klären.
-7. Erst nach vollständigem Abgleich einen Merge in `main` erwägen.
-
-Die im Manifest aufgeführten Testresultate gelten für den lokal überprüften Stand; aus ihnen folgt **nicht**, dass ein späterer GitHub-Upload ebenfalls verifiziert wurde.
+Die 43 Regressionstests und funktionalen Validierungen wurden lokal ausgeführt; der Artefaktabgleich ist kein erneuter Testlauf eines frisch heruntergeladenen Repositorys. Die PowerPoint wurde unter ihrem korrigierten Dateinamen hochgeladen. Die vereinfachte ER-Grafik enthält nun REGION–KUNDE.

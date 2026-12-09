@@ -1,3 +1,4 @@
+PASS | Baseline booking reconciliation: []
 PASS | Baseline integrity: ('ok',)
 PASS | Baseline foreign keys: []
 PASS | Ost baseline: (375.0, 50.0, 325.0)
@@ -10,8 +11,9 @@ PASS | W-01 physical stock: (32.0,)
 PASS | A1 unchanged SQL: [('2026-11', 'Ostschweiz', 'Backsteine', 'Stueck', 100.0, 1, None), ('2026-11', 'Ostschweiz', 'Fenster', 'Stueck', 1.0, 1, None), ('2026-11', 'Westschweiz', 'Backsteine', 'Stueck', 8.0, 1, None), ('AKTUELL', 'Ostschweiz', 'Backsteine', 'Stueck', None, None, 50.0), ('AKTUELL', 'Westschweiz', 'Backsteine', 'Stueck', None, None, 4.0)]
 PASS | A2 unchanged SQL: [('2026-10', 'Ostschweiz', 'Regionallager Ost', 'Backsteine', 'Stueck', 500.0, 0, 0, 0, 0, 500.0, 500.0, 1), ('2026-10', 'Ostschweiz', 'Regionallager Ost', 'Fenster', 'Stueck', 1.0, 0, 0, 0, 0, 1.0, 1.0, 1), ('2026-11', 'Ostschweiz', 'Regionallager Ost', 'Backsteine', 'Stueck', 0, 100.0, 25.0, 0, 0, -125.0, 375.0, 2), ('2026-11', 'Ostschweiz', 'Regionallager Ost', 'Fenster', 'Stueck', 0, 1.0, 0, 0, 0, -1.0, 0.0, 1), ('2026-11', 'Westschweiz', 'Regionallager West', 'Backsteine', 'Stueck', 40.0, 8.0, 0, 0, 0, 32.0, 32.0, 2)]
 PASS | Schema differences: 0
+PASS | Final booking reconciliation: []
 PASS | Final integrity: ('ok',)
 PASS | Final foreign keys: []
-PASS | Original SQLite SHA-256 unchanged: aaa0b5edd207030651105d6d674fe27fe5db72f06d21eede15238326de8993ed
+PASS | Original SQLite SHA-256 unchanged: 56863644200a9e18947fd3ff453259936ea42569a4d6f295dfae5895fa39910b
 PASS | Regionallager West: functional extensibility verified.
 Scope: functional test only; no load, concurrency or recovery testing.

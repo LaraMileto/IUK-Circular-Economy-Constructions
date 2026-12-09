@@ -46,6 +46,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
     original.backup(db)
     db.execute("PRAGMA foreign_keys=ON")
     before = schema(db)
+    check(db.execute("SELECT * FROM v_buchungsabweichungen").fetchall(), [], "Baseline booking reconciliation")
     check(db.execute("PRAGMA integrity_check").fetchone(), ("ok",), "Baseline integrity")
     check(db.execute("PRAGMA foreign_key_check").fetchall(), [], "Baseline foreign keys")
     check(availability(db, 102), (375, 50, 325), "Ost baseline")
@@ -106,6 +107,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
     after = schema(db)
     changes = set(before).symmetric_difference(after)
     check(len(changes), 0, "Schema differences")
+    check(db.execute("SELECT * FROM v_buchungsabweichungen").fetchall(), [], "Final booking reconciliation")
     check(db.execute("PRAGMA integrity_check").fetchone(), ("ok",), "Final integrity")
     check(db.execute("PRAGMA foreign_key_check").fetchall(), [], "Final foreign keys")
 

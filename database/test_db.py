@@ -128,10 +128,10 @@ with sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True) as source, sqlite3.co
     demo.execute("INSERT INTO pruefung VALUES (10,103,'2026-10-20','GEEIGNET','UNBEDENKLICH','Test')")
     demo.execute("INSERT INTO pruefung VALUES (11,103,'2026-10-21','UNGEEIGNET','BELASTET','Test')")
     demo.execute("INSERT INTO reservierung VALUES (10,2,'2026-10-22','AKTIV')")
-    expect_rejection(demo, 'INSERT INTO reservierungsposition VALUES (10,10,103,150)', 'nicht fuer Reservierung freigegeben')
+    expect_rejection(demo, 'INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (10,10,103,150)', 'nicht fuer Reservierung freigegeben')
     # Same-day reinspection: the higher inspection ID wins.
     demo.execute("INSERT INTO pruefung VALUES (12,103,'2026-10-21','GEEIGNET','UNBEDENKLICH','Test')")
-    demo.execute("INSERT INTO reservierungsposition VALUES (10,10,103,150)")
+    demo.execute("INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (10,10,103,150)")
     demo.execute("INSERT INTO verkauf VALUES (10,2,'2026-10-23')")
     expect_rejection(demo, 'INSERT INTO verkaufsposition VALUES (10,10,103,10,100)', 'uebersteigt physischen Bestand')
 
@@ -144,7 +144,7 @@ with sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True) as source, sqlite3.co
     demo.execute("INSERT INTO lagerbewegung VALUES (10,103,NULL,2,'2026-10-24',100,'EINLAGERUNG',NULL,NULL)")
     assert demo.execute(availability).fetchone() == (500, 100, 150, 0, 50)
     demo.execute("INSERT INTO reservierung VALUES (11,2,'2026-10-24','AKTIV')")
-    expect_rejection(demo, 'INSERT INTO reservierungsposition VALUES (11,11,103,1)', 'uebersteigt verfuegbaren Bestand')
+    expect_rejection(demo, 'INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (11,11,103,1)', 'uebersteigt verfuegbaren Bestand')
     demo.execute("INSERT INTO pruefung VALUES (13,103,'2026-10-25','OFFEN','UNGEKLAERT','Test')")
     expect_rejection(demo, 'INSERT INTO verkaufsposition VALUES (10,10,103,10,100)', 'nicht fuer Verkauf freigegeben')
     demo.execute("INSERT INTO pruefung VALUES (14,103,'2026-10-26','GEEIGNET','UNBEDENKLICH','Test')")
@@ -156,10 +156,10 @@ with sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True) as source, sqlite3.co
     assert demo.execute(availability).fetchone() == (500, 0, 50, 0, 50)
     demo.execute("INSERT INTO lagerbewegung VALUES (12,103,NULL,2,'2026-10-27',80,'EINLAGERUNG',NULL,NULL)")
     assert demo.execute(availability).fetchone() == (500, 80, 50, 30, 0)
-    demo.execute("INSERT INTO reservierungsposition VALUES (11,11,103,30)")
+    demo.execute("INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (11,11,103,30)")
 
     whole_item_cases = (
-        'INSERT INTO reservierungsposition VALUES (12,11,101,0.5)',
+        'INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (12,11,101,0.5)',
         'INSERT INTO verkaufsposition VALUES (11,10,101,NULL,0.5)',
         "INSERT INTO lagerbewegung VALUES (13,101,NULL,1,'2026-11-07',0.5,'EINLAGERUNG',NULL,NULL)",
         "INSERT INTO verwertung VALUES (11,101,1,'2026-11-07','WIEDERVERWENDUNG',0.5,'Testprojekt','Beleg')",

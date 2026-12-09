@@ -14,7 +14,6 @@ class DisposalEvidence(unittest.TestCase):
         INSERT INTO materialposition (material_id,projekt_id,erfassungsart,materialart,anfangsmenge,einheit)
         VALUES (1,1,'CHARGE','Ziegel',500,'Stueck');
         INSERT INTO pruefung VALUES (1,1,'2027-01-01','GEEIGNET','UNBEDENKLICH','Test');
-        INSERT INTO pruefung VALUES (1,1,'2027-01-01','GEEIGNET','UNBEDENKLICH','Test');
         INSERT INTO region VALUES (1,'Ost');
         INSERT INTO lager VALUES (1,1,'Testlager');
         INSERT INTO lagerplatz VALUES (1,1,'A');

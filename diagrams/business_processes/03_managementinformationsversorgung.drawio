@@ -35,7 +35,7 @@
         <mxCell id="3Acontextbg2" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="819" y="254.8" width="440" height="41" />
         </mxCell>
-        <mxCell id="3Acontext2" value="F2  Controlling / Datenmanagement&lt;br&gt;Verkäufe · Reservierungen · Bewegungen · Datenqualität" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="3Acontext2" value="F2  Controlling / Datenmanagement&lt;br&gt;Buchungsabweichungen · Regionen · Einheiten" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="827" y="257.8" width="423" height="36" />
         </mxCell>
         <mxCell id="3Acontextbg3" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
@@ -71,7 +71,7 @@
         <mxCell id="3Bcontextbg2" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
           <mxGeometry as="geometry" x="819" y="1395.9" width="440" height="41" />
         </mxCell>
-        <mxCell id="3Bcontext2" value="F2  Controlling&lt;br&gt;SQL A1 · Kunde · Verkauf · Reservierung · Material" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
+        <mxCell id="3Bcontext2" value="F2  Controlling&lt;br&gt;SQL A1 · Kunde · Region · Verkauf · Reservierung" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Arial;fontColor=#192d39;">
           <mxGeometry as="geometry" x="827" y="1398.9" width="423" height="36" />
         </mxCell>
         <mxCell id="3Bcontextbg3" value="" vertex="1" parent="1" style="rounded=1;fillColor=#f1f5f7;strokeColor=none;">
@@ -140,7 +140,7 @@
         <mxCell id="3Aj" value="XOR" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.2;ellipse;fontStyle=1;">
           <mxGeometry as="geometry" x="505.25" y="508.1" width="51.7" height="33.0" />
         </mxCell>
-        <mxCell id="3Ad" value="F2&lt;br&gt;Daten extrahieren,&lt;br&gt;Monate, Regionen,&lt;br&gt;Einheiten prüfen †" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="3Ad" value="F2&lt;br&gt;Daten extrahieren,&lt;br&gt;Buchungen, Regionen,&lt;br&gt;Einheiten prüfen †" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="364.45000000000005" y="565.35" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="3Ax" value="XOR" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.2;ellipse;fontStyle=1;">
@@ -176,13 +176,13 @@
         <mxCell id="3Bz" value="AND" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.2;ellipse;fontStyle=1;">
           <mxGeometry as="geometry" x="509.65" y="1462.2" width="51.7" height="33.0" />
         </mxCell>
-        <mxCell id="3Bc" value="Absatz- und Reservedaten bereit" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
+        <mxCell id="3Bc" value="Absatz- und Reservierungsdaten bereit" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="330.35" y="1519.4499999999998" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="3Bd" value="F2&lt;br&gt;Monatsabsatz und offene&lt;br&gt;Zusagen regional auswerten" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="330.35" y="1612.9499999999998" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="3Be" value="Nachfragebericht liegt vor" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
+        <mxCell id="3Be" value="Absatz-/Zusagenbericht liegt vor" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="330.35" y="1706.4499999999998" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="3Bf" value="Lagerdaten bereit" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">

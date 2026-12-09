@@ -11,6 +11,5 @@ UNION ALL SELECT 'GV2: Backsteine reserviert',r.datum,rp.material_id,rp.menge FR
 UNION ALL SELECT 'GV3: Fenster verkauft',v.datum,vp.material_id,vp.menge FROM verkauf v JOIN verkaufsposition vp ON vp.verkauf_id=v.verkauf_id WHERE v.verkauf_id=1
 UNION ALL SELECT 'GV4: Backsteine verkauft',v.datum,vp.material_id,vp.menge FROM verkauf v JOIN verkaufsposition vp ON vp.verkauf_id=v.verkauf_id WHERE v.verkauf_id=2
 UNION ALL SELECT 'GV5: Backsteine entsorgt',x.datum,x.material_id,x.menge FROM verwertung x WHERE x.verwertung_id=1;
--- Audit: sales and disposal have corresponding warehouse outbound movements.
-SELECT 'Unmatched sale lines' AS pruefung, COUNT(*) AS fehler FROM verkaufsposition vp LEFT JOIN lagerbewegung b ON b.verk_position_id=vp.verk_position_id WHERE b.bewegung_id IS NULL
-UNION ALL SELECT 'Unmatched disposals',COUNT(*) FROM verwertung v LEFT JOIN lagerbewegung b ON b.verwertung_id=v.verwertung_id WHERE v.art='ENTSORGUNG' AND b.bewegung_id IS NULL;
+-- Audit at completed transaction boundaries; expected no rows.
+SELECT * FROM v_buchungsabweichungen;

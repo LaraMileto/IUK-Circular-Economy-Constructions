@@ -163,10 +163,11 @@ with sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True) as source, sqlite3.co
         'INSERT INTO verkaufsposition VALUES (11,10,101,NULL,0.5)',
         "INSERT INTO lagerbewegung VALUES (13,101,NULL,1,'2026-11-07',0.5,'EINLAGERUNG',NULL,NULL)",
         "INSERT INTO verwertung VALUES (11,101,1,'2026-11-07','WIEDERVERWENDUNG',0.5,'Testprojekt','Beleg')",
-        'UPDATE verkaufsposition SET menge=0.5 WHERE verk_position_id=1',
     )
     for statement in whole_item_cases:
         expect_rejection(demo, statement, 'genau einem Stueck')
+
+    expect_rejection(demo, 'UPDATE verkaufsposition SET menge=0.5 WHERE verk_position_id=1', 'Gebuchte Geschaeftsvorfaelle sind unveraenderlich')
 
     for evidence in (None, ' \t\n'):
         expect_rejection(demo, reuse, 'wiederverwendung_mit_verkauf_und_nachweis', (11, 102, 2, 25, evidence))

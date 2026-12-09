@@ -428,3 +428,42 @@ BEGIN
  SELECT CASE WHEN NEW.wunschlieferdatum < (SELECT datum FROM reservierung WHERE reservierung_id=NEW.reservierung_id) THEN RAISE(ABORT,'Wunschlieferdatum liegt vor Reservierung') END;
  SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG') AND NOT EXISTS (SELECT 1 FROM materialposition WHERE material_id=NEW.material_id AND erwartet_verfuegbar_ab IS NOT NULL AND date(erwartet_verfuegbar_ab,'+0 days')=erwartet_verfuegbar_ab AND erwartet_verfuegbar_ab <= NEW.wunschlieferdatum) THEN RAISE(ABORT,'Wunschlieferdatum nicht durch erwartete Verfuegbarkeit gedeckt') END;
 END;
+
+-- Booked facts are append-only in this case-study workflow. Corrections require
+-- a separately designed reversal workflow (outside the current case scope).
+CREATE TRIGGER trg_lagerbewegung_immutable_update BEFORE UPDATE ON lagerbewegung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_lagerbewegung_immutable_delete BEFORE DELETE ON lagerbewegung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verkaufsposition_immutable_update BEFORE UPDATE ON verkaufsposition
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verkaufsposition_immutable_delete BEFORE DELETE ON verkaufsposition
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verwertung_immutable_update BEFORE UPDATE ON verwertung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verwertung_immutable_delete BEFORE DELETE ON verwertung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+
+-- Reconciliation at transaction boundaries: pre-receipt disposal is legitimate.
+-- Date ordering assumes ISO dates and chronological booking; same-day disposal
+-- without a movement is conservatively flagged for review.
+CREATE VIEW v_buchungsabweichungen AS
+SELECT 'VERKAUF_OHNE_ABGANG' AS art, vp.verk_position_id AS beleg_id, vp.material_id
+FROM verkaufsposition vp WHERE NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verk_position_id=vp.verk_position_id)
+UNION ALL
+SELECT 'ENTSORGUNG_OHNE_ABGANG', v.verwertung_id, v.material_id
+FROM verwertung v WHERE v.art='ENTSORGUNG'
+AND NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verwertung_id=v.verwertung_id)
+AND EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.material_id=v.material_id AND b.bewegungstyp='EINLAGERUNG' AND b.datum<=v.datum);

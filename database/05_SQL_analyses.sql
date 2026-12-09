@@ -1,8 +1,10 @@
--- Aufgabe 5 | Growth planning | Fictional demo data; unchanged schema.
+-- Aufgabe 5 | Growth planning | Fictional demo data; shared regional master data.
 -- A1: monthly recorded sales and current outstanding commitments.
 -- Sales flows and current reservations are deliberately separate rows.
 -- Current snapshot is the state of the database, not a historical month-end.
 -- Sold quantities are subtracted once per reservation position.
+-- Run only after reconciliation and date checks in test_sql_analyses.py.
+-- Customer region is the current master-data assignment, not a historical snapshot.
 WITH sold_per_reservation AS (
     SELECT res_position_id, SUM(menge) AS verkauft
     FROM verkaufsposition
@@ -47,6 +49,7 @@ ORDER BY zeitraum, kundenregion, materialart, einheit;
 -- Transfers are separate from external receipts, sales and disposal.
 -- Every observed warehouse/material/unit combination is carried forward
 -- through the latest recorded warehouse movement month, even with no activity.
+-- Last recorded month may be incomplete; month-end means recorded balance only.
 -- Movement count is distinct per warehouse/material/month; not additive across
 -- warehouses when one transfer touches two warehouses.
 WITH RECURSIVE legs AS (

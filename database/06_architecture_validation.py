@@ -66,7 +66,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
         db.execute("INSERT INTO region VALUES (2,'Westschweiz')")
         db.execute("INSERT INTO lager VALUES (2,2,'Regionallager West')")
         db.execute("INSERT INTO lagerplatz VALUES (3,2,'W-01')")
-        db.execute("INSERT INTO kunde VALUES (3,'West Testkunde','HANDWERK','Westschweiz')")
+        db.execute("INSERT INTO kunde VALUES (3,'West Testkunde','HANDWERK',2)")
         db.execute("""INSERT INTO materialposition VALUES
             (103,1,'CHARGE','Backsteine',NULL,'GUT',1975,40,'Stueck','2026-11-06','2026-11-06')""")
         db.execute("INSERT INTO pruefung VALUES (3,103,'2026-11-06','GEEIGNET','UNBEDENKLICH','Test')")

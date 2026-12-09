@@ -128,7 +128,7 @@ The fixture tests these booking paths and the five demo transactions. It assumes
 | `06_architecture_validation.py` | New warehouse functional extensibility test |
 | `07_partner_interface_validation.py` | Material traceability and versioned CSV validation |
 | `08_growth_planning_validation.py` | Six-month three-region scenario and independent SQL expected-value checks |
-| `test_results/` | Saved validation logs; refreshed local versions are packaged for upload |
+| `test_results/` | All six locally verified validation logs have been synchronized and checked against the prepared package |
 | `build_db.py` | Builds the SQLite database |
 | `test_db.py` | Runs automated validation tests |
 | `zweitbau.sqlite` | Checked-in baseline database; validated rebuilt binary remains pending upload |
@@ -174,7 +174,7 @@ python3 database/07_partner_interface_validation.py
 python3 database/08_growth_planning_validation.py
 ```
 
-The [local validation record](docs/runtime_validation.md) reports 43/43 regression tests passing, the original validation script passing, and all three architecture/growth scripts passing, including eight expected interface decisions. **As of 9 December 2026, these results concern the locally rebuilt snapshot, not the older checked-in binary.** The presentation, regenerated ER exports, validated SQLite binary and latest logs remain pending upload to this branch. Rebuild before testing the revised source. Consult the [upload manifest](docs/final_upload_manifest.md) for exact filenames and SHA-256 checksums.
+The [local validation record](docs/runtime_validation.md) reports 43/43 regression tests passing, the original validation script passing, and all three architecture/growth scripts passing, including eight expected interface decisions. **As of 9 December 2026, these results concern the locally rebuilt snapshot, not the older checked-in binary.** All six validation logs and the regenerated detailed SVG are synchronized. The presentation, regenerated ER PNG and validated SQLite binary remain pending upload to this branch. Rebuild before testing the revised source. Consult the [upload manifest](docs/final_upload_manifest.md) for exact filenames and SHA-256 checksums.
 
 ## 7. Five Business Transactions
 
@@ -282,7 +282,7 @@ The project checks process logic, ER cardinalities against SQLite foreign keys, 
 - [SQL methodology and interpretation](docs/sql_analysen.md)
 - [Architecture principles and governance](docs/architekturprinzipien.md)
 - [Personally confirmed critical AI reflection](docs/ki_reflexion.md)
-- [Final artifact upload manifest](docs/final_upload_manifest.md)
+- [Final artifact upload manifest and verification hashes](docs/final_upload_manifest.md)
 - [Runtime validation record](docs/runtime_validation.md)
 
 The independent decisions and AI usage in the reflection were confirmed by the project owner; this does not replace the separate AI declaration or personally narrated German presentation. The corrected local PowerPoint includes the declaration on slide 34, which remains hidden until its final presentation/submission visibility is decided.

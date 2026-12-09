@@ -89,6 +89,7 @@ with closing(sqlite3.connect(source.as_uri()+"?mode=ro",uri=True)) as original, 
     original.backup(db)
     db.execute("PRAGMA foreign_keys=ON")
     before = schema(db)
+    check(db.execute("SELECT * FROM v_buchungsabweichungen").fetchall(), [], "Baseline booking reconciliation")
     check(db.execute("PRAGMA integrity_check").fetchone(),("ok",),"Baseline integrity")
     check(db.execute("PRAGMA foreign_key_check").fetchall(),[],"Baseline foreign keys")
     baseline_sales, baseline_stock = reports(db)
@@ -159,6 +160,7 @@ with closing(sqlite3.connect(source.as_uri()+"?mode=ro",uri=True)) as original, 
     check(db.execute("SELECT SUM(offen_reserviert) FROM v_verfuegbarkeit WHERE materialart='Backsteine'").fetchone(),
           (sum(reservations),),"Outstanding reservations reconciliation")
     check(schema(db),before,"Unchanged schema") if schema(db)!=before else print("PASS | Unchanged schema")
+    check(db.execute("SELECT * FROM v_buchungsabweichungen").fetchall(), [], "Final booking reconciliation")
     check(db.execute("PRAGMA integrity_check").fetchone(),("ok",),"Final integrity")
     check(db.execute("PRAGMA foreign_key_check").fetchall(),[],"Final foreign keys")
     print("\nMANAGEMENT REPORT | fictional scenario, Jan-Jun 2027")

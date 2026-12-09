@@ -11,20 +11,22 @@ WITH sold_per_reservation AS (
 ),
 monthly_sales AS (
     SELECT strftime('%Y-%m', v.datum) AS zeitraum,
-           k.region AS kundenregion, m.materialart, m.einheit,
+           kr.name AS kundenregion, m.materialart, m.einheit,
            SUM(vp.menge) AS absatz,
            COUNT(DISTINCT v.verkauf_id) AS verkaeufe
     FROM verkauf v
     JOIN kunde k ON k.kunde_id = v.kunde_id
+    JOIN region kr ON kr.region_id = k.region_id
     JOIN verkaufsposition vp ON vp.verkauf_id = v.verkauf_id
     JOIN materialposition m ON m.material_id = vp.material_id
     GROUP BY 1, 2, 3, 4
 ),
 open_commitments AS (
-    SELECT k.region AS kundenregion, m.materialart, m.einheit,
+    SELECT kr.name AS kundenregion, m.materialart, m.einheit,
            SUM(MAX(rp.menge - COALESCE(s.verkauft, 0), 0)) AS offen
     FROM reservierung r
     JOIN kunde k ON k.kunde_id = r.kunde_id
+    JOIN region kr ON kr.region_id = k.region_id
     JOIN reservierungsposition rp ON rp.reservierung_id = r.reservierung_id
     JOIN materialposition m ON m.material_id = rp.material_id
     LEFT JOIN sold_per_reservation s ON s.res_position_id = rp.res_position_id

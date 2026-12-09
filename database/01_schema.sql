@@ -91,6 +91,9 @@ CREATE TABLE verwertung (
   menge REAL NOT NULL CHECK(menge > 0),
   ziel TEXT NOT NULL,
   nachweis TEXT,
+  -- A recorded disposal is a confirmed event, not a pending disposal plan.
+  CONSTRAINT entsorgung_mit_nachweis
+    CHECK (art <> 'ENTSORGUNG' OR COALESCE(length(trim(nachweis, char(9,10,11,12,13,32))),0) > 0),
   CONSTRAINT verwertung_entsorgung_ohne_verkauf
     CHECK (art <> 'ENTSORGUNG' OR verk_position_id IS NULL),
   CONSTRAINT wiederverwendung_mit_verkauf_und_nachweis

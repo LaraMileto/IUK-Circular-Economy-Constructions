@@ -40,7 +40,7 @@ def verify_demo(connection):
         ('GV1', 101, 1), ('GV2', 102, 150), ('GV3', 101, 1),
         ('GV4', 102, 100), ('GV5', 102, 25),
     ], transactions
-    assert audit == [('Unmatched sale lines', 0), ('Unmatched disposals', 0)], audit
+    assert audit == [], audit
     assert connection.execute("""
         SELECT l.platzcode, b.menge FROM lagerbewegung AS b
         JOIN lagerplatz AS l ON l.lagerplatz_id=b.von_platz_id
@@ -165,7 +165,7 @@ with sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True) as source, sqlite3.co
         "INSERT INTO verwertung VALUES (11,101,1,'2026-11-07','WIEDERVERWENDUNG',0.5,'Testprojekt','Beleg')",
     )
     for statement in whole_item_cases:
-        expect_rejection(demo, statement, 'genau einem Stueck')
+        expect_rejection(demo, statement, 'Stueckmengen muessen ganzzahlig sein')
 
     expect_rejection(demo, 'UPDATE verkaufsposition SET menge=0.5 WHERE verk_position_id=1', 'Gebuchte Geschaeftsvorfaelle sind unveraenderlich')
 

@@ -37,7 +37,7 @@ CREATE TABLE pruefung (
 );
 CREATE TABLE region (
   region_id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL UNIQUE
+  name TEXT NOT NULL COLLATE NOCASE UNIQUE CHECK(length(trim(name))>0 AND name=trim(name))
 );
 CREATE TABLE lager (
   lager_id INTEGER PRIMARY KEY,
@@ -54,7 +54,7 @@ CREATE TABLE kunde (
   kunde_id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,
   kundentyp TEXT NOT NULL CHECK(kundentyp IN ('BAUHERRSCHAFT','HANDWERK','PRIVAT')),
-  region TEXT NOT NULL
+  region_id INTEGER NOT NULL REFERENCES region(region_id)
 );
 CREATE TABLE reservierung (
   reservierung_id INTEGER PRIMARY KEY,
@@ -67,6 +67,7 @@ CREATE TABLE reservierungsposition (
   reservierung_id INTEGER NOT NULL REFERENCES reservierung(reservierung_id),
   material_id INTEGER NOT NULL REFERENCES materialposition(material_id),
   menge REAL NOT NULL CHECK(menge > 0),
+  wunschlieferdatum TEXT CHECK(wunschlieferdatum IS NULL OR (date(wunschlieferdatum,'+0 days') IS NOT NULL AND date(wunschlieferdatum,'+0 days')=wunschlieferdatum)),
   UNIQUE(reservierung_id, material_id)
 );
 CREATE TABLE verkauf (
@@ -90,6 +91,9 @@ CREATE TABLE verwertung (
   menge REAL NOT NULL CHECK(menge > 0),
   ziel TEXT NOT NULL,
   nachweis TEXT,
+  -- A recorded disposal is a confirmed event, not a pending disposal plan.
+  CONSTRAINT entsorgung_mit_nachweis
+    CHECK (art <> 'ENTSORGUNG' OR COALESCE(length(trim(nachweis, char(9,10,11,12,13,32))),0) > 0),
   CONSTRAINT verwertung_entsorgung_ohne_verkauf
     CHECK (art <> 'ENTSORGUNG' OR verk_position_id IS NULL),
   CONSTRAINT wiederverwendung_mit_verkauf_und_nachweis
@@ -160,14 +164,17 @@ WITH mengen AS (
 ), planung AS (
   SELECT mengen.*,
     CASE WHEN freigegeben=0 THEN 0
-         WHEN wareneingang_erfolgt=0 THEN anfangsmenge ELSE physischer_bestand END AS planbare_menge
+         WHEN wareneingang_erfolgt=0 THEN MAX(anfangsmenge - COALESCE((
+           SELECT SUM(v.menge) FROM verwertung v
+           WHERE v.material_id=mengen.material_id AND v.art='ENTSORGUNG'
+           AND NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verwertung_id=v.verwertung_id)
+         ),0),0) ELSE physischer_bestand END AS planbare_menge
   FROM mengen
 )
 SELECT planung.*,
   MAX(planbare_menge - offen_reserviert,0) AS frei_verfuegbar,
   MAX(physischer_bestand - offen_reserviert,0) AS physisch_frei,
-  CASE WHEN wareneingang_erfolgt=1 THEN MAX(offen_reserviert - physischer_bestand,0)
-       ELSE 0 END AS ungedeckte_reservierungsmenge
+  MAX(offen_reserviert - CASE WHEN wareneingang_erfolgt=1 THEN physischer_bestand ELSE planbare_menge END,0) AS ungedeckte_reservierungsmenge
 FROM planung;
 
 -- Require documented reuse suitability before a reservation (including pre-arrival).
@@ -247,7 +254,11 @@ WHEN NEW.bewegungstyp='EINLAGERUNG'
 BEGIN
  SELECT CASE WHEN NEW.menge + COALESCE((SELECT SUM(menge) FROM lagerbewegung
    WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG'),0) >
-   (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id) + 0.000001
+   (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id)
+   - COALESCE((SELECT SUM(v.menge) FROM verwertung v
+      WHERE v.material_id=NEW.material_id AND v.art='ENTSORGUNG'
+      AND NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verwertung_id=v.verwertung_id)),0)
+   + 0.000001
  THEN RAISE(ABORT,'Einlagerung uebersteigt katalogisierte Anfangsmenge') END;
 END;
 
@@ -301,6 +312,66 @@ BEGIN
  SELECT RAISE(ABORT,'Einzelbauteil muss mit genau einem Stueck gebucht werden');
 END;
 
+-- Piece-count semantics: fractional quantities remain valid for mass/area/volume.
+CREATE TRIGGER trg_reservierungsposition_stueck_insert BEFORE INSERT ON reservierungsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_reservierungsposition_stueck_update BEFORE UPDATE OF material_id, menge ON reservierungsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verkaufsposition_stueck_insert BEFORE INSERT ON verkaufsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verkaufsposition_stueck_update BEFORE UPDATE OF material_id, menge ON verkaufsposition
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_lagerbewegung_stueck_insert BEFORE INSERT ON lagerbewegung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_lagerbewegung_stueck_update BEFORE UPDATE OF material_id, menge ON lagerbewegung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verwertung_stueck_insert BEFORE INSERT ON verwertung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_verwertung_stueck_update BEFORE UPDATE OF material_id, menge ON verwertung
+WHEN NEW.menge <> CAST(NEW.menge AS INTEGER) AND (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck'
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
+CREATE TRIGGER trg_material_stueck_insert BEFORE INSERT ON materialposition
+WHEN NEW.einheit='Stueck' AND NEW.anfangsmenge <> CAST(NEW.anfangsmenge AS INTEGER)
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+CREATE TRIGGER trg_material_stueck_update BEFORE UPDATE OF einheit, anfangsmenge ON materialposition
+WHEN NEW.einheit='Stueck' AND NEW.anfangsmenge <> CAST(NEW.anfangsmenge AS INTEGER)
+BEGIN
+ SELECT RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein');
+END;
+
 -- A confirmed installation can refer only to a handed-over sale of the same
 -- material. Multiple confirmations may split up that quantity.
 CREATE TRIGGER trg_wiederverwendung_insert AFTER INSERT ON verwertung
@@ -334,3 +405,65 @@ BEGIN
     SELECT b.menge FROM lagerbewegung b WHERE b.verk_position_id=NEW.verk_position_id
  ) + 0.000001 THEN RAISE(ABORT,'Wiederverwendung uebersteigt uebergebene Menge') END;
 END;
+
+-- Before first receipt, disposal reduces the catalogue quantity, not warehouse stock.
+-- After receipt, disposal and its outbound movement must be booked atomically.
+CREATE TRIGGER trg_entsorgung_vor_einlagerung BEFORE INSERT ON verwertung
+WHEN NEW.art='ENTSORGUNG' AND NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG')
+BEGIN
+ SELECT CASE WHEN NEW.menge + COALESCE((SELECT SUM(menge) FROM verwertung WHERE material_id=NEW.material_id AND art='ENTSORGUNG'),0) > (SELECT anfangsmenge FROM materialposition WHERE material_id=NEW.material_id) + 0.000001
+ THEN RAISE(ABORT,'Entsorgung uebersteigt katalogisierte Anfangsmenge') END;
+END;
+
+CREATE TRIGGER trg_wunschlieferdatum_insert BEFORE INSERT ON reservierungsposition
+WHEN NEW.wunschlieferdatum IS NOT NULL
+BEGIN
+ SELECT CASE WHEN NEW.wunschlieferdatum < (SELECT datum FROM reservierung WHERE reservierung_id=NEW.reservierung_id) THEN RAISE(ABORT,'Wunschlieferdatum liegt vor Reservierung') END;
+ SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG') AND NOT EXISTS (SELECT 1 FROM materialposition WHERE material_id=NEW.material_id AND erwartet_verfuegbar_ab IS NOT NULL AND date(erwartet_verfuegbar_ab,'+0 days')=erwartet_verfuegbar_ab AND erwartet_verfuegbar_ab <= NEW.wunschlieferdatum) THEN RAISE(ABORT,'Wunschlieferdatum nicht durch erwartete Verfuegbarkeit gedeckt') END;
+END;
+
+CREATE TRIGGER trg_wunschlieferdatum_update BEFORE UPDATE OF material_id, reservierung_id, wunschlieferdatum ON reservierungsposition
+WHEN NEW.wunschlieferdatum IS NOT NULL
+BEGIN
+ SELECT CASE WHEN NEW.wunschlieferdatum < (SELECT datum FROM reservierung WHERE reservierung_id=NEW.reservierung_id) THEN RAISE(ABORT,'Wunschlieferdatum liegt vor Reservierung') END;
+ SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM lagerbewegung WHERE material_id=NEW.material_id AND bewegungstyp='EINLAGERUNG') AND NOT EXISTS (SELECT 1 FROM materialposition WHERE material_id=NEW.material_id AND erwartet_verfuegbar_ab IS NOT NULL AND date(erwartet_verfuegbar_ab,'+0 days')=erwartet_verfuegbar_ab AND erwartet_verfuegbar_ab <= NEW.wunschlieferdatum) THEN RAISE(ABORT,'Wunschlieferdatum nicht durch erwartete Verfuegbarkeit gedeckt') END;
+END;
+
+-- Booked facts are append-only in this case-study workflow. Corrections require
+-- a separately designed reversal workflow (outside the current case scope).
+CREATE TRIGGER trg_lagerbewegung_immutable_update BEFORE UPDATE ON lagerbewegung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_lagerbewegung_immutable_delete BEFORE DELETE ON lagerbewegung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verkaufsposition_immutable_update BEFORE UPDATE ON verkaufsposition
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verkaufsposition_immutable_delete BEFORE DELETE ON verkaufsposition
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verwertung_immutable_update BEFORE UPDATE ON verwertung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+CREATE TRIGGER trg_verwertung_immutable_delete BEFORE DELETE ON verwertung
+BEGIN
+ SELECT RAISE(ABORT,'Gebuchte Geschaeftsvorfaelle sind unveraenderlich');
+END;
+
+-- Reconciliation at transaction boundaries: pre-receipt disposal is legitimate.
+-- Date ordering assumes ISO dates and chronological booking; same-day disposal
+-- without a movement is conservatively flagged for review.
+CREATE VIEW v_buchungsabweichungen AS
+SELECT 'VERKAUF_OHNE_ABGANG' AS art, vp.verk_position_id AS beleg_id, vp.material_id
+FROM verkaufsposition vp WHERE NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verk_position_id=vp.verk_position_id)
+UNION ALL
+SELECT 'ENTSORGUNG_OHNE_ABGANG', v.verwertung_id, v.material_id
+FROM verwertung v WHERE v.art='ENTSORGUNG'
+AND NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verwertung_id=v.verwertung_id)
+AND EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.material_id=v.material_id AND b.bewegungstyp='EINLAGERUNG' AND b.datum<=v.datum);

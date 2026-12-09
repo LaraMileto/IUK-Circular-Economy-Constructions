@@ -99,7 +99,7 @@
 <text x="986.0" y="269.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Erfassungsteam</text>
 <text x="986.0" y="285.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Art · Mass · Zustand · Baujahr · Menge</text>
 <text x="986.0" y="314.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Erfassungsteam</text>
-<text x="986.0" y="330.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Materialposition · Erfassungsart · Einheit</text>
+<text x="986.0" y="330.8" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Materialposition · Einheit · homogene Charge</text>
 <text x="986.0" y="951.3" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1B  Eignung und Freigabe</text>
 <text x="986.0" y="982.3" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
 <text x="986.0" y="1007.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Fachprüfung / Gutachter</text>
@@ -109,7 +109,7 @@
 <text x="986.0" y="1097.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Qualitätssicherung</text>
 <text x="986.0" y="1113.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Offener Prüfbefund · Nachprüfauftrag †</text>
 <text x="986.0" y="1142.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Projektleitung / Entsorger</text>
-<text x="986.0" y="1158.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Entsorgungsauftrag † · Verwertung · Nachweis</text>
+<text x="986.0" y="1158.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Verwertung · Pflichtnachweis · Menge</text>
 <text x="986.0" y="1567.9" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1C  Ausbau und Transport</text>
 <text x="986.0" y="1598.9" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
 <text x="986.0" y="1623.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Rückbauteam</text>
@@ -121,7 +121,7 @@
 <text x="986.0" y="1758.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Rückbau / Vertrieb</text>
 <text x="986.0" y="1774.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Abweichungsprotokoll † · Betroffene Reservierungen</text>
 <text x="986.0" y="1803.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F5  Projektleitung / Entsorger</text>
-<text x="986.0" y="1819.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Verwertung · Nachweis</text>
+<text x="986.0" y="1819.9" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Verwertung · Pflichtnachweis · Menge</text>
 <text x="986.0" y="2371.3" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1D  Wareneingang prüfen</text>
 <text x="986.0" y="2402.3" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
 <text x="986.0" y="2427.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Wareneingang</text>
@@ -129,7 +129,7 @@
 <text x="986.0" y="2472.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Wareneingang / Logistik</text>
 <text x="986.0" y="2488.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Abweichungsbeleg † · Sperrzone †</text>
 <text x="986.0" y="2517.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Logistik / Projektleitung</text>
-<text x="986.0" y="2533.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Rückgabebeleg † · Verwertung, falls entsorgt</text>
+<text x="986.0" y="2533.3" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Rückgabebeleg † · Verwertung mit Nachweis</text>
 <text x="986.0" y="3232.0" text-anchor="start" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#1b5947">1E  Einlagerung buchen</text>
 <text x="986.0" y="3263.0" text-anchor="start" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">Rollen und Informationsobjekte</text>
 <text x="986.0" y="3288.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F1  Lagerplanung</text>
@@ -137,7 +137,7 @@
 <text x="986.0" y="3333.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F2  Lagerpersonal</text>
 <text x="986.0" y="3349.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Material-ID · Lagerplatz · Ist-Menge</text>
 <text x="986.0" y="3378.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F3  Lagerpersonal</text>
-<text x="986.0" y="3394.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Lagerbewegung · EINLAGERUNG</text>
+<text x="986.0" y="3394.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">EINLAGERUNG · v_verfuegbarkeit</text>
 <text x="986.0" y="3423.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">F4  Lagerpersonal / Lagerplanung</text>
 <text x="986.0" y="3439.0" text-anchor="start" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#192d39">Umschlagfläche † · Platzfreigabe †</text>
 <polygon points="132.0,227.5 296.6,227.5 317.1,262.2 296.6,296.8 132.0,296.8 111.5,262.2" fill="#fff0d1" stroke="#a96720"/>
@@ -157,7 +157,7 @@
 <text x="214.3" y="641.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Rohkatalog liegt vor</text>
 <rect x="111.5" y="695.1" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
 <text x="214.3" y="719.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
-<text x="214.3" y="734.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Einzelteil oder Charge</text>
+<text x="214.3" y="734.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Einzelteil / homogene Charge</text>
 <text x="214.3" y="750.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">bilden und ID vergeben</text>
 <polygon points="132.0,788.6 296.6,788.6 317.1,823.2 296.6,857.9 132.0,857.9 111.5,823.2" fill="#fff0d1" stroke="#a96720"/>
 <text x="214.3" y="820.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Materialposition</text>
@@ -295,7 +295,7 @@
 <text x="178.0" y="3725.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Material am Lagerplatz</text>
 <rect x="75.2" y="3779.2" width="205.7" height="69.3" fill="#e4edff" stroke="#315b91" rx="10"/>
 <text x="178.0" y="3803.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#192d39">F3</text>
-<text x="178.0" y="3818.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ist-Menge als Einlagerung</text>
+<text x="178.0" y="3818.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Ist-Menge nach Verlusten</text>
 <text x="178.0" y="3834.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">buchen</text>
 <polygon points="95.7,3872.8 260.3,3872.8 280.9,3907.4 260.3,3942.1 95.7,3942.1 75.2,3907.4" fill="#fff0d1" stroke="#a96720"/>
 <text x="178.0" y="3904.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#192d39">Physischer Bestand ist</text>

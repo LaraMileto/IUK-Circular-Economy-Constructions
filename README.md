@@ -65,7 +65,7 @@ The processes are modelled using EPC notation introduced in the course.
 - [ER overview](diagrams/ER_diagram/ER_model.png)
 - [Detailed SQLite ER diagram (zoomable SVG)](diagrams/ER_diagram/ER_model_detailed.svg) · [Editable Graphviz source](diagrams/ER_diagram/ER_model_detailed.dot)
 
-The detailed model shows all 14 tables, 69 columns and 19 foreign keys. Each FK row gives its cardinalities in both directions: child to parent, then parent to child. The two warehouse location roles (origin and destination) are separate references. A sale line or disposal record can link to at most one outbound movement through unique indexes. For reuse, a matching handed-over sale and a nonblank evidence reference are required. See the [SQLite schema](database/01_schema.sql) for the conditional checks and triggers.
+The updated detailed DOT source shows all 14 tables, 70 columns and 20 foreign keys. Each FK row gives its cardinalities in both directions: child to parent, then parent to child. The two warehouse location roles (origin and destination) are separate references. A sale line or disposal record can link to at most one outbound movement through unique indexes. For reuse, a matching handed-over sale and a nonblank evidence reference are required. See the [SQLite schema](database/01_schema.sql) for the conditional checks and triggers.
 
 The database is based on an ER model containing **14 entities**, covering:
 
@@ -112,6 +112,8 @@ The implementation includes:
 | Individually tracked item | Reservation, sale, movement and disposition quantities must equal exactly one. | Warehouse identifies the specific component by its material ID. |
 | Confirmed reuse | A nonblank evidence reference and a matching handed-over sale are required. Cumulative reuse cannot exceed the dispatched quantity. | Project coordination verifies the evidence and destination. |
 
+Additional rules in the revised schema: integer quantities for Stück (continuous units remain REAL); pre-receipt disposal reduces planned availability; optional requested delivery date per reservation position; mandatory nonblank disposal evidence; shared region foreign keys for customers and warehouses; append-only sale positions, movements and recovery records. The reconciliation view detects incomplete bookings; atomic booking remains a workflow responsibility. See [integrity rules](docs/er_integritaet.md).
+
 The fixture tests these booking paths and the five demo transactions. It assumes the transaction scripts record sale and dispatch together. Arbitrary retrospective edits to earlier booked transactions are outside the prototype workflow.
 
 ### Database Files
@@ -126,10 +128,10 @@ The fixture tests these booking paths and the five demo transactions. It assumes
 | `06_architecture_validation.py` | New warehouse functional extensibility test |
 | `07_partner_interface_validation.py` | Material traceability and versioned CSV validation |
 | `08_growth_planning_validation.py` | Six-month three-region scenario and independent SQL expected-value checks |
-| `test_results/` | Saved successful validation logs |
+| `test_results/` | All six locally verified validation logs have been synchronized and checked against the prepared package |
 | `build_db.py` | Builds the SQLite database |
 | `test_db.py` | Runs automated validation tests |
-| `zweitbau.sqlite` | Implemented SQLite database |
+| `zweitbau.sqlite` | Validated rebuilt SQLite binary; exact file match verified |
 
 All database files are located in the `database/` directory.
 
@@ -158,6 +160,21 @@ The disposal demonstration uses batch 102 at B-01. GV5 books 25 bricks. After al
 To regenerate the repository's SQLite file from the source scripts, run `python3 database/build_db.py`.
 
 **Reproducibility warning:** this command deletes and replaces `database/zweitbau.sqlite`. Reproducibility is checked at the schema and logical-data level, not by requiring byte-identical SQLite files across rebuilds or SQLite versions. Use `python3 database/test_db.py` for non-destructive validation and inspect `git status` before committing a regenerated binary. The SHA-256 checks in the scenario scripts verify that their own runs leave the original file unchanged.
+
+### Revised implementation validation
+
+After rebuilding the database, run:
+
+```sh
+python3 database/build_db.py
+python3 database/test_db.py
+python3 -m unittest discover -s database -p 'test_*.py'
+python3 database/06_architecture_validation.py
+python3 database/07_partner_interface_validation.py
+python3 database/08_growth_planning_validation.py
+```
+
+The [local validation record](docs/runtime_validation.md) reports 43/43 regression tests passing, the original validation script passing, and all three architecture/growth scripts passing, including eight expected interface decisions. As of 9 December 2026, the validated SQLite binary, all six logs, both detailed ER exports, corrected simplified ER diagram and [final presentation](presentation/Zweitbau_CaseC_declaration_corrected.pptx) have been synchronized and verified by Git blob hashes against the local artifacts. The test results refer to the local execution; the remote hash check is not a new test run. Rebuild before testing the revised source. Consult the [upload manifest](docs/final_upload_manifest.md) for exact filenames and SHA-256 checksums.
 
 ## 7. Five Business Transactions
 
@@ -189,7 +206,7 @@ Both implemented queries in [05_SQL_analyses.sql](database/05_SQL_analyses.sql) 
 
 ### A1 — Regionale Absatz- und Nachfrageentwicklung
 
-Six tables: customer, sale, sale position, material position, reservation and reservation position. Monthly booked sales quantities and distinct orders are grouped by customer region, material type and unit. Current active outstanding reservations are shown separately as a snapshot, subtracting all linked partial sales once per reservation position. Cancelled reservations are excluded. Missing sales rows are not forecasts or evidence of absent market demand; zero values in presentation charts denote no recorded sales. Customer region is not necessarily the warehouse region. Unmet inquiries are not recorded.
+Seven tables: customer, region, sale, sale position, material position, reservation and reservation position. Customer region reflects the current master-data assignment. Monthly booked sales quantities and distinct orders are grouped by customer region, material type and unit. Current active outstanding reservations are shown separately as a snapshot, subtracting all linked partial sales once per reservation position. Cancelled reservations are excluded. Missing sales rows are not forecasts or evidence of absent market demand; zero values in presentation charts denote no recorded sales. Customer region is not necessarily the warehouse region. Unmet inquiries are not recorded.
 
 ### A2 — Regionale Lagerbestands- und Materialflussentwicklung
 
@@ -203,7 +220,7 @@ Five tables: warehouse movement, storage location, warehouse, region and materia
 | A2 October / November 2026 | Regionallager Ost: 500 / 375 bricks; one / zero windows |
 | Availability of batch 102 | 375 physical, 50 reserved, 325 free |
 
-See [verified baseline SQL output](database/test_results/sql_analysis_results.txt).
+See [previous saved baseline SQL output](database/test_results/sql_analysis_results.txt).
 
 ### Six-month growth-planning scenario (fictional)
 
@@ -226,7 +243,7 @@ All quantities refer to bricks; open reservations include 50 from the original f
 
 A1 suggests investigating West's market potential; A2 suggests investigating East's accumulating inventory, procurement policy, storage requirements and possible redistribution. A combined management decision is to commission further evidence before investment, not to approve expansion on fictional data. The [management eEPK](diagrams/business_processes/03_managementinformationsversorgung.svg) documents this process.
 
-The [saved growth-planning log](database/test_results/growth_planning_validation.txt) confirms every expected row, reconciliation, unchanged schema, integrity, foreign keys and unchanged original database SHA-256.
+The [previous saved growth-planning log](database/test_results/growth_planning_validation.txt) confirms every expected row, reconciliation, unchanged schema, integrity, foreign keys and unchanged original database SHA-256.
 
 ## 9. Enterprise Architecture Principles
 
@@ -243,7 +260,7 @@ The proposed principles follow VL05 slide 52 (Rationale, Statement, Implication,
 | Principle | Functional evidence | Proposed owner / measure |
 |---|---|---|
 | Shared data model and persistent IDs | Transfer 10 bricks of batch 102 from East to West; identity and provenance unchanged, duplicate ID rejected | Data management / zero ID collisions |
-| Versioned standard interfaces | Fictional CSV v1: valid record accepted, unknown ID and missing status rejected; all 3 expected decisions correct | IT and quality assurance / share of partner records imported without correction |
+| Versioned standard interfaces | Fictional CSV v1: valid record accepted, unknown ID and missing status rejected; all 3 original expected decisions correct; five additional negative cases cover version, dates and status values | IT and quality assurance / share of partner records imported without correction |
 | Modular, configurable architecture | West warehouse integrated without schema or SQL modifications during test; extended A1 reports 8 sold and 4 open, A2 reports 40 received, 8 dispatched, 32 stock and 2 movements | IT architecture / zero core schema changes |
 
 ```sh
@@ -257,6 +274,18 @@ See [architecture log](database/test_results/architecture_validation.txt) and [p
 
 The project checks process logic, ER cardinalities against SQLite foreign keys, booking constraints through boundary cases, and SQL outputs through independent expected values. The growth scenario additionally verifies partial sales, cancelled reservations, transfer accounting, inactive months and cumulative stock reconciliation. These are reproducible technical checks; they do not establish the validity of fictional business assumptions or replace personal reflection on AI usage.
 
+
+### Supporting documentation
+
+- [Modelling assumptions](docs/grundannahmen.md)
+- [ER integrity and cardinalities](docs/er_integritaet.md)
+- [SQL methodology and interpretation](docs/sql_analysen.md)
+- [Architecture principles and governance](docs/architekturprinzipien.md)
+- [Personally confirmed critical AI reflection](docs/ki_reflexion.md)
+- [Final artifact upload manifest and verification hashes](docs/final_upload_manifest.md)
+- [Runtime validation record](docs/runtime_validation.md)
+
+The independent decisions and AI usage in the reflection were confirmed by the project owner; this does not replace the separate AI declaration or personally narrated German presentation. The corrected local PowerPoint includes the declaration on slide 34, which remains hidden until its final presentation/submission visibility is decided.
 
 ## 11. Project Limitations
 

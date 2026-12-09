@@ -46,6 +46,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
     original.backup(db)
     db.execute("PRAGMA foreign_keys=ON")
     before = schema(db)
+    check(db.execute("SELECT * FROM v_buchungsabweichungen").fetchall(), [], "Baseline booking reconciliation")
     check(db.execute("PRAGMA integrity_check").fetchone(), ("ok",), "Baseline integrity")
     check(db.execute("PRAGMA foreign_key_check").fetchall(), [], "Baseline foreign keys")
     check(availability(db, 102), (375, 50, 325), "Ost baseline")
@@ -66,7 +67,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
         db.execute("INSERT INTO region VALUES (2,'Westschweiz')")
         db.execute("INSERT INTO lager VALUES (2,2,'Regionallager West')")
         db.execute("INSERT INTO lagerplatz VALUES (3,2,'W-01')")
-        db.execute("INSERT INTO kunde VALUES (3,'West Testkunde','HANDWERK','Westschweiz')")
+        db.execute("INSERT INTO kunde VALUES (3,'West Testkunde','HANDWERK',2)")
         db.execute("""INSERT INTO materialposition VALUES
             (103,1,'CHARGE','Backsteine',NULL,'GUT',1975,40,'Stueck','2026-11-06','2026-11-06')""")
         db.execute("INSERT INTO pruefung VALUES (3,103,'2026-11-06','GEEIGNET','UNBEDENKLICH','Test')")
@@ -75,7 +76,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
             VALUES (103,3,'2026-11-06',40,'EINLAGERUNG')""")
         check(availability(db, 103), (40, 0, 40), "West after receipt")
         db.execute("INSERT INTO reservierung VALUES (3,3,'2026-11-07','AKTIV')")
-        db.execute("INSERT INTO reservierungsposition VALUES (3,3,103,12)")
+        db.execute("INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge) VALUES (3,3,103,12)")
         check(availability(db, 103), (40, 12, 28), "West after reservation")
         db.execute("INSERT INTO verkauf VALUES (3,3,'2026-11-08')")
         db.execute("INSERT INTO verkaufsposition VALUES (3,3,103,3,8)")
@@ -106,6 +107,7 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
     after = schema(db)
     changes = set(before).symmetric_difference(after)
     check(len(changes), 0, "Schema differences")
+    check(db.execute("SELECT * FROM v_buchungsabweichungen").fetchall(), [], "Final booking reconciliation")
     check(db.execute("PRAGMA integrity_check").fetchone(), ("ok",), "Final integrity")
     check(db.execute("PRAGMA foreign_key_check").fetchall(), [], "Final foreign keys")
 

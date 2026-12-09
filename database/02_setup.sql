@@ -12,8 +12,8 @@ INSERT INTO materialposition VALUES (101,1,'EINZELBAUTEIL','Fenster','120 x 140 
 INSERT INTO materialposition VALUES (102,1,'CHARGE','Backsteine',NULL,'GUT',1975,500,'Stueck','2026-10-21','2026-10-25');
 INSERT INTO pruefung VALUES (1,101,'2026-10-20','GEEIGNET','UNBEDENKLICH','Externe Fachpruefung');
 INSERT INTO pruefung VALUES (2,102,'2026-10-20','GEEIGNET','UNBEDENKLICH','Externe Fachpruefung');
-INSERT INTO kunde VALUES (1,'Bauherrschaft Beispiel AG','BAUHERRSCHAFT','Ostschweiz');
-INSERT INTO kunde VALUES (2,'Handwerk Muster GmbH','HANDWERK','Ostschweiz');
+INSERT INTO kunde VALUES (1,'Bauherrschaft Beispiel AG','BAUHERRSCHAFT',1);
+INSERT INTO kunde VALUES (2,'Handwerk Muster GmbH','HANDWERK',1);
 INSERT INTO lagerbewegung (bewegung_id,material_id,von_platz_id,nach_platz_id,datum,menge,bewegungstyp)
 VALUES (1,101,NULL,1,'2026-10-25',1,'EINLAGERUNG');
 INSERT INTO lagerbewegung (bewegung_id,material_id,von_platz_id,nach_platz_id,datum,menge,bewegungstyp)

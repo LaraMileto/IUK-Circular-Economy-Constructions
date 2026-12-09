@@ -1,8 +1,10 @@
--- Aufgabe 5 | Growth planning | Fictional demo data; unchanged schema.
+-- Aufgabe 5 | Growth planning | Fictional demo data; shared regional master data.
 -- A1: monthly recorded sales and current outstanding commitments.
 -- Sales flows and current reservations are deliberately separate rows.
 -- Current snapshot is the state of the database, not a historical month-end.
 -- Sold quantities are subtracted once per reservation position.
+-- Run only after reconciliation and date checks in test_sql_analyses.py.
+-- Customer region is the current master-data assignment, not a historical snapshot.
 WITH sold_per_reservation AS (
     SELECT res_position_id, SUM(menge) AS verkauft
     FROM verkaufsposition
@@ -11,20 +13,22 @@ WITH sold_per_reservation AS (
 ),
 monthly_sales AS (
     SELECT strftime('%Y-%m', v.datum) AS zeitraum,
-           k.region AS kundenregion, m.materialart, m.einheit,
+           kr.name AS kundenregion, m.materialart, m.einheit,
            SUM(vp.menge) AS absatz,
            COUNT(DISTINCT v.verkauf_id) AS verkaeufe
     FROM verkauf v
     JOIN kunde k ON k.kunde_id = v.kunde_id
+    JOIN region kr ON kr.region_id = k.region_id
     JOIN verkaufsposition vp ON vp.verkauf_id = v.verkauf_id
     JOIN materialposition m ON m.material_id = vp.material_id
     GROUP BY 1, 2, 3, 4
 ),
 open_commitments AS (
-    SELECT k.region AS kundenregion, m.materialart, m.einheit,
+    SELECT kr.name AS kundenregion, m.materialart, m.einheit,
            SUM(MAX(rp.menge - COALESCE(s.verkauft, 0), 0)) AS offen
     FROM reservierung r
     JOIN kunde k ON k.kunde_id = r.kunde_id
+    JOIN region kr ON kr.region_id = k.region_id
     JOIN reservierungsposition rp ON rp.reservierung_id = r.reservierung_id
     JOIN materialposition m ON m.material_id = rp.material_id
     LEFT JOIN sold_per_reservation s ON s.res_position_id = rp.res_position_id
@@ -45,6 +49,7 @@ ORDER BY zeitraum, kundenregion, materialart, einheit;
 -- Transfers are separate from external receipts, sales and disposal.
 -- Every observed warehouse/material/unit combination is carried forward
 -- through the latest recorded warehouse movement month, even with no activity.
+-- Last recorded month may be incomplete; month-end means recorded balance only.
 -- Movement count is distinct per warehouse/material/month; not additive across
 -- warehouses when one transfer touches two warehouses.
 WITH RECURSIVE legs AS (

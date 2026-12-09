@@ -5,13 +5,13 @@ PRAGMA foreign_keys=ON;
 -- GV 1: Customer 1 reserves the individual window (quantity = 1).
 BEGIN TRANSACTION;
 INSERT INTO reservierung VALUES (1,1,'2026-11-01','AKTIV');
-INSERT INTO reservierungsposition VALUES (1,1,101,1);
+INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge,wunschlieferdatum) VALUES (1,1,101,1,'2026-11-03');
 COMMIT;
 
 -- GV 2: Customer 2 reserves 150 bricks from the lot of 500.
 BEGIN TRANSACTION;
 INSERT INTO reservierung VALUES (2,2,'2026-11-02','AKTIV');
-INSERT INTO reservierungsposition VALUES (2,2,102,150);
+INSERT INTO reservierungsposition (res_position_id,reservierung_id,material_id,menge,wunschlieferdatum) VALUES (2,2,102,150,'2026-11-04');
 COMMIT;
 
 -- GV 3: Window is sold and physically handed over to Customer 1.

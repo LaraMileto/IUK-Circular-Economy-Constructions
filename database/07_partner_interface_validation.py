@@ -27,7 +27,8 @@ def import_record(db, row):
         raise ValueError("Pflichtfeld fehlt oder Format ungueltig")
     if row["version"] != "1":
         raise ValueError("Unbekannte Formatversion")
-    date.fromisoformat(row["pruefdatum"])
+    if date.fromisoformat(row["pruefdatum"]).isoformat() != row["pruefdatum"]:
+        raise ValueError("Datum muss YYYY-MM-DD entsprechen")
     if row["ergebnis"] not in {"GEEIGNET", "UNGEEIGNET", "OFFEN"}:
         raise ValueError("Ungueltiger Eignungsstatus")
     if row["schadstoffstatus"] not in {"UNBEDENKLICH", "BELASTET", "UNGEKLAERT"}:
@@ -93,6 +94,19 @@ with closing(sqlite3.connect(source.as_uri() + "?mode=ro", uri=True)) as origina
             print("PASS |" if outcome != "unexpected error" else "FAIL |", row["pruefer"], "rejected:", error)
     require(outcomes == ["accepted", "unknown ID", "missing field"], str(outcomes))
     require(db.execute("SELECT COUNT(*) FROM pruefung").fetchone()[0] == count + 1, "Wrong imported record count")
+    # Additional negative cases use the same import contract, not partner-specific code.
+    valid = dict(zip(fields, ("1","102","2026-11-09","GEEIGNET","UNBEDENKLICH","Test")))
+    for field, value in (("version","2"),("pruefdatum","2026-02-30"),
+                         ("pruefdatum","20261109"),("ergebnis","UNKNOWN"),
+                         ("schadstoffstatus","UNKNOWN")):
+        try:
+            with db:
+                import_record(db, dict(valid, **{field:value}))
+        except ValueError:
+            print("PASS | Invalid interface field rejected:", field, value)
+        else:
+            raise AssertionError(f"Invalid {field} accepted: {value}")
+    require(db.execute("SELECT COUNT(*) FROM pruefung").fetchone()[0] == count + 1, "Invalid records changed database")
     print(f"PASS | Synthetic import rate: {outcomes.count('accepted')}/{len(outcomes)} = {100*outcomes.count('accepted')/len(outcomes):.1f}%")
     require(db.execute("SELECT type,name,tbl_name,sql FROM sqlite_schema ORDER BY type,name").fetchall() == schema, "Schema changed")
     require(db.execute("PRAGMA integrity_check").fetchone() == ("ok",), "Integrity failure")

@@ -176,7 +176,7 @@ with sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True) as source, sqlite3.co
     demo.execute(reuse, (11, 102, 2, 60, 'Beleg A'))
     expect_rejection(demo, reuse, 'uebersteigt uebergebene Menge', (12, 102, 2, 41, 'Beleg B'))
     demo.execute(reuse, (12, 102, 2, 40, 'Beleg B'))
-    expect_rejection(demo, 'UPDATE verwertung SET menge=41 WHERE verwertung_id=12', 'uebersteigt uebergebene Menge')
+    expect_rejection(demo, 'UPDATE verwertung SET menge=41 WHERE verwertung_id=12', 'Gebuchte Geschaeftsvorfaelle sind unveraenderlich')
     assert demo.execute('SELECT SUM(menge) FROM verwertung WHERE verk_position_id=2').fetchone() == (100,)
     assert demo.execute('PRAGMA foreign_key_check').fetchall() == []
     assert demo.execute('PRAGMA integrity_check').fetchone() == ('ok',)

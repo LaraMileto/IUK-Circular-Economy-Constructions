@@ -14,7 +14,8 @@ class DeliveryDates(unittest.TestCase):
         INSERT INTO materialposition (material_id,projekt_id,erfassungsart,materialart,anfangsmenge,einheit,erwartet_verfuegbar_ab)
         VALUES (1,1,'CHARGE','Ziegel',500,'Stueck','2027-02-01');
         INSERT INTO pruefung VALUES (1,1,'2027-01-01','GEEIGNET','UNBEDENKLICH','Test');
-        INSERT INTO kunde VALUES (1,'Test','PRIVAT','Ost');
+        INSERT INTO region VALUES (1,'Ost');
+        INSERT INTO kunde VALUES (1,'Test','PRIVAT',1);
         INSERT INTO reservierung VALUES (1,1,'2027-01-10','AKTIV');
         """)
     def reserve(self, date):
@@ -44,7 +45,7 @@ class DeliveryDates(unittest.TestCase):
             self.db.execute("UPDATE reservierungsposition SET wunschlieferdatum='2027-01-31'")
     def test_received_material(self):
         self.db.executescript("""
-        INSERT INTO region VALUES (1,'Ost');
+        
         INSERT INTO lager VALUES (1,1,'Test');
         INSERT INTO lagerplatz VALUES (1,1,'A');
         INSERT INTO lagerbewegung (material_id,nach_platz_id,datum,menge,bewegungstyp)

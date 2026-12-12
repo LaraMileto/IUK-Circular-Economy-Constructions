@@ -30,3 +30,11 @@ Statischer Abgleich: 14 Tabellen, 70 Attribute, 14 Primärschlüssel und 20 Frem
 
 ## Grenzen und Synchronisierung
 Das konzeptionelle Modell bleibt als vereinfachte Übersicht erhalten. Die DOT-Datei ist der aktualisierte technische Modellstand; SVG, PNG und eingebettete Präsentationsgrafiken müssen noch abgeglichen bzw. neu exportiert werden. Laufzeitvalidierung steht aus. Keine zusätzlichen Entitäten nur zur Darstellung von Triggern oder Views.
+
+## Ergänzung: Reservierungsintegrität
+- Mengenänderungen nur bei aktiver Reservierung; Erhöhung nur bei Freigabe und ausreichender zusätzlicher Verfügbarkeit, Reduktion nicht unter bereits verkaufte Menge.
+- Identität der Reservierungsposition und Kunde nach Erfassung von Positionen bleiben unverändert; Positionen werden nicht gelöscht.
+- ERLEDIGT setzt mindestens eine Position und vollständige physische Übergabe aller Positionen voraus.
+- STORNIERT gibt offene Verpflichtungen auf Kopfebene frei, ohne gebuchte Verkäufe zu löschen. Keine Reaktivierung terminaler Status.
+- Rollback offener Buchungen im aufrufenden Workflow; historische Korrekturbuchungen ausserhalb des Umfangs.
+- Umsetzung durch Trigger, keine zusätzlichen Entitäten, Attribute oder Fremdschlüssel. Lokaler Testnachweis siehe runtime_validation.md; exakter Remote-Abgleich ausstehend.

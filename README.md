@@ -128,10 +128,10 @@ The fixture tests these booking paths and the five demo transactions. It assumes
 | `06_architecture_validation.py` | New warehouse functional extensibility test |
 | `07_partner_interface_validation.py` | Material traceability and versioned CSV validation |
 | `08_growth_planning_validation.py` | Six-month three-region scenario and independent SQL expected-value checks |
-| `test_results/` | All six locally verified validation logs have been synchronized and checked against the prepared package |
+| `test_results/` | Fresh execution logs in the release package; historical logs retained |
 | `build_db.py` | Builds the SQLite database |
 | `test_db.py` | Runs automated validation tests |
-| `zweitbau.sqlite` | Validated rebuilt SQLite binary; exact file match verified |
+| `zweitbau.sqlite` | Validated rebuilt SQLite binary; confirmed present on GitHub (remote checksum not independently recalculated) |
 
 All database files are located in the `database/` directory.
 
@@ -174,7 +174,7 @@ python3 database/07_partner_interface_validation.py
 python3 database/08_growth_planning_validation.py
 ```
 
-The [local validation record](docs/runtime_validation.md) reports 43/43 regression tests passing, the original validation script passing, and all three architecture/growth scripts passing, including eight expected interface decisions. As of 9 December 2026, the validated SQLite binary, all six logs, both detailed ER exports, corrected simplified ER diagram and [final presentation](presentation/Zweitbau_CaseC_declaration_corrected.pptx) have been synchronized and verified by Git blob hashes against the local artifacts. The test results refer to the local execution; the remote hash check is not a new test run. Rebuild before testing the revised source. Consult the [upload manifest](docs/final_upload_manifest.md) for exact filenames and SHA-256 checksums.
+The [validation record](docs/runtime_validation.md) documents the exact branch-source rebuild (18/18 source files matched), 51 successful regression tests and three successful architecture/growth scripts. See [final regression log](database/test_results/regression_final.txt). All 15 release-manifest files are present remotely with matching byte sizes. The saved SHA-256 hashes have not been independently recalculated from downloaded remote bytes.
 
 ## 7. Five Business Transactions
 
@@ -285,7 +285,7 @@ The project checks process logic, ER cardinalities against SQLite foreign keys, 
 - [Final artifact upload manifest and verification hashes](docs/final_upload_manifest.md)
 - [Runtime validation record](docs/runtime_validation.md)
 
-The independent decisions and AI usage in the reflection were confirmed by the project owner; this does not replace the separate AI declaration or personally narrated German presentation. The corrected local PowerPoint includes the declaration on slide 34, which remains hidden until its final presentation/submission visibility is decided.
+The independent decisions and AI usage in the reflection were confirmed by the project owner; this does not replace the separate AI declaration or personally narrated German presentation. The owner must review the AI declaration and personal narration before submission.
 
 ## 11. Project Limitations
 
@@ -309,3 +309,7 @@ Developed as an individual case project for the course **Informations- und Kommu
 The Zweitbau business case and academic requirements originate from the course assignment *Cases-IKT-HS2026.pdf*.
 
 All company records and transactions used in the implementation are fictional and intended exclusively for educational purposes.
+### Reservation integrity (release verification)
+See [business assumptions](docs/grundannahmen.md), [ER integrity rules](docs/er_integritaet.md), and `database/test_reservation_integrity.py`. No changes to entities, attributes, foreign keys, GV1–GV5 or A1/A2. Exact source equivalence and local execution were recorded; 15 manifest artifacts and sizes verified on the remote branch. Independent re-hashing of the remote binary artifacts was not performed.
+
+Current release candidate: [56-slide presentation](presentation/Zweitbau_CaseC_final_geprueft.pptx). See [artifact manifest](docs/final_upload_manifest.md).

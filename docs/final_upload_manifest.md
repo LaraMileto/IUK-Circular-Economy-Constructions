@@ -1,25 +1,19 @@
-# Finaler GitHub-Artefaktabgleich – 9. Dezember 2026
-
-**Status: 11/11 Artefakte verifiziert.** Branch `improvement/final`, geprüfter Commit `977defe48845d3d93315fe64dab23c798e6d28a3`. Die Git-Blob-SHA-1-Werte stimmen mit den lokal vorbereiteten Dateien überein. Die folgenden SHA-256-Werte dokumentieren die lokalen Originaldateien.
-
-| Relativer Repository-Pfad | Bytes | SHA-256 |
+# Release-Kandidat – Artefaktmanifest
+Branch: improvement/reservation-integrity. Remote-Dateiliste und Dateigrössen für alle 15 aufgeführten Artefakte am 12. Dezember 2026 über GitHub geprüft und bestätigt. Die SHA-256-Werte sind dokumentierte lokale Release-Hashes, nicht unabhängig anhand neu heruntergeladener Remote-Bytes nachgerechnet.
+| Pfad | Bytes | SHA-256 |
 |---|---:|---|
-| `presentation/Zweitbau_CaseC_declaration_corrected.pptx` | 3102345 | `89209323ca3624cbbfafa12680472d9cc8856bb8f833bd1347b90c90fc033bb6` |
-| `diagrams/ER_diagram/ER_model_detailed.png` | 847985 | `effc61e173bf45e38960f65bd1a279d58e0c60c84a370ea4c0f164f64faca00c` |
-| `diagrams/ER_diagram/ER_model_detailed.svg` | 75118 | `399607f8d2a79f76f61f5f3d4ff8b258bfaed9ddc9161c1d192a33250c1242b2` |
-| `database/zweitbau.sqlite` | 122880 | `56863644200a9e18947fd3ff453259936ea42569a4d6f295dfae5895fa39910b` |
-| `database/test_results/growth_planning_validation.txt` | 8887 | `770e034a4bdfd60e0f5fef582a47b036d8eacd5b7453918db951ca925372fea3` |
-| `database/test_results/sql_analysis_results.txt` | 1622 | `102a2882072a5f58ab219270349572fdca5886dc8d8ae712c68f807eda53a039` |
-| `database/test_results/database_validation.txt` | 589 | `7a76d204678350f8f25cf5db0af58106e7363e302d56dc4cfbd16a406f3b97c3` |
-| `database/test_results/regression_tests.txt` | 731 | `7e414b25ff42b634c19b63fafb4cdc672379a8e2e6beb9aae6166cf63d35123a` |
+| `README.md` | 20721 | `278c44b0a77a94f2af81515771869a6e30454c3a17de0929c5c4299b93d45500` |
+| `database/test_results/architecture_validation.txt` | 2310 | `77fb56d7e6bed13006903d4bf3fa7bec6815c1ef509a4acc966f6f4ddcd19f68` |
+| `database/test_results/build_final.txt` | 273 | `563ee19a805ca2d3a6bcc38671c334a960c7a328fe2e04b9329cc15d56a0a293` |
+| `database/test_results/database_validation.txt` | 589 | `955cbb86df87cd18b478ddfba6ffac1aaf30ae0bfe8f436db3e4b2098479f470` |
+| `database/test_results/growth_planning_validation.txt` | 8887 | `453c4f15b6e1ba6128f7b93b84b933e56e14430b5543049723ebf2a17d078ea0` |
 | `database/test_results/partner_interface_validation.txt` | 845 | `380b5a597a07bfe7067f308facf9a44cc3bbf94fdd55033ada2891999f409d4b` |
-| `database/test_results/architecture_validation.txt` | 2310 | `8dfdd6f3000e332f0c55608f793ff49c6407a33adfaf0ea8996f20005cb06d24` |
-| `diagrams/ER_diagram/ER_model.png` | 114149 | `b92c501ed1c415d9be20d08178a2e84df04e3dae2c6936e8fc474eb1610d545b` |
-
-## Verbleibende Abgabeschritte
-
-- KI-Deklaration: Sichtbarkeit der ausgeblendeten Folie 34 und formale HSG-Vorgaben prüfen.
-- Persönliche deutsche Audioaufnahme (maximal 15 Minuten) ergänzen.
-- Vor einem Merge in `main` die endgültige Abgabefassung bestätigen.
-
-Die 43 Regressionstests und funktionalen Validierungen wurden lokal ausgeführt; der Artefaktabgleich ist kein erneuter Testlauf eines frisch heruntergeladenen Repositorys. Die PowerPoint wurde unter ihrem korrigierten Dateinamen hochgeladen. Die vereinfachte ER-Grafik enthält nun REGION–KUNDE.
+| `database/test_results/regression_final.txt` | 6118 | `7516eb78f40d43caa04e397ed6eab98edc055d9ea637309b0dbcc7f43f681921` |
+| `database/zweitbau.sqlite` | 126976 | `49a7da56b38885145e0afedeb67ac527e47db3c74c9ebccead4d7e0097b180a9` |
+| `diagrams/business_processes/02_reservierung_verkauf_verwertung.drawio` | 72358 | `bae489f70d8627c7bca0b14fbff1777d8da1d8d659842f2a5cfcd2f01bd61885` |
+| `diagrams/business_processes/02_reservierung_verkauf_verwertung.svg` | 52105 | `49fbcfdaf06a1026407a66a8f9f3fbe804b3cc83a7d9578e505c2403892ad0f2` |
+| `diagrams/business_processes/03_managementinformationsversorgung.drawio` | 42139 | `eb01067096f0e35afbb385b0b337feb9aeb575ca88ba1624403bc2fb99c662fe` |
+| `diagrams/business_processes/03_managementinformationsversorgung.svg` | 29620 | `668c2bf77c79963fe2990bd975b39517af55a0ef07e34ee29990d4d0da9f2a2a` |
+| `docs/grundannahmen.md` | 5826 | `47e91366a1b9cac248b03c6727738d6805e6e1f5ad485d6735a4adc7cb695120` |
+| `docs/runtime_validation.md` | 2834 | `f4a8b1821e47feb36ce24f69881b4d974c89df4f101020361b9d201ba3a6c92e` |
+| `presentation/Zweitbau_CaseC_final_geprueft.pptx` | 4160593 | `61d9f0bc2ad7fbc7b20278ed5cfdbe125947f64a8e5fcd35583e7018bf12b85b` |

@@ -1,0 +1,65 @@
+Created /tmp/zweitbau-verify-jy73q64k/database/zweitbau.sqlite
+Material | Physical | Open reservations | Available to promise
+Fenster | 0.0 | 0 | 0.0
+Backsteine | 375.0 | 50.0 | 325.0
+Integrity check: OK; foreign keys: OK
+test_before_reservation (test_delivery_dates.DeliveryDates.test_before_reservation) ... ok
+test_early_date (test_delivery_dates.DeliveryDates.test_early_date) ... ok
+test_equal_expected_date (test_delivery_dates.DeliveryDates.test_equal_expected_date) ... ok
+test_invalid_calendar_date (test_delivery_dates.DeliveryDates.test_invalid_calendar_date) ... ok
+test_invalid_update (test_delivery_dates.DeliveryDates.test_invalid_update) ... ok
+test_later_date (test_delivery_dates.DeliveryDates.test_later_date) ... ok
+test_optional_date (test_delivery_dates.DeliveryDates.test_optional_date) ... ok
+test_received_material (test_delivery_dates.DeliveryDates.test_received_material) ... ok
+test_unknown_expected_date (test_delivery_dates.DeliveryDates.test_unknown_expected_date) ... ok
+test_empty_rejected (test_disposal_evidence.DisposalEvidence.test_empty_rejected) ... ok
+test_evidence_removal_rejected (test_disposal_evidence.DisposalEvidence.test_evidence_removal_rejected) ... ok
+test_null_rejected (test_disposal_evidence.DisposalEvidence.test_null_rejected) ... ok
+test_post_receipt_traceability (test_disposal_evidence.DisposalEvidence.test_post_receipt_traceability) ... ok
+test_pre_receipt_evidence_accepted (test_disposal_evidence.DisposalEvidence.test_pre_receipt_evidence_accepted) ... ok
+test_whitespace_rejected (test_disposal_evidence.DisposalEvidence.test_whitespace_rejected) ... ok
+test_continuous_quantity_accepted (test_piece_quantities.PieceQuantities.test_continuous_quantity_accepted) ... ok
+test_fractional_initial_pieces_rejected (test_piece_quantities.PieceQuantities.test_fractional_initial_pieces_rejected) ... ok
+test_fractional_reservation_rejected (test_piece_quantities.PieceQuantities.test_fractional_reservation_rejected) ... ok
+test_fractional_update_rejected (test_piece_quantities.PieceQuantities.test_fractional_update_rejected) ... ok
+test_integer_reservation_accepted (test_piece_quantities.PieceQuantities.test_integer_reservation_accepted) ... ok
+test_excess_disposal_rejected (test_pre_receipt_disposal.PreReceiptDisposal.test_excess_disposal_rejected) ... ok
+test_loss_reduces_planning (test_pre_receipt_disposal.PreReceiptDisposal.test_loss_reduces_planning) ... ok
+test_post_receipt_disposal_not_double_counted (test_pre_receipt_disposal.PreReceiptDisposal.test_post_receipt_disposal_not_double_counted) ... ok
+test_receipt_limit (test_pre_receipt_disposal.PreReceiptDisposal.test_receipt_limit) ... ok
+test_uncovered_commitment (test_pre_receipt_disposal.PreReceiptDisposal.test_uncovered_commitment) ... ok
+test_duplicate_region_rejected (test_regional_consistency.RegionalConsistency.test_duplicate_region_rejected) ... ok
+test_free_text_region_rejected (test_regional_consistency.RegionalConsistency.test_free_text_region_rejected) ... ok
+test_new_region_shared_by_customer_and_warehouse (test_regional_consistency.RegionalConsistency.test_new_region_shared_by_customer_and_warehouse) ... ok
+test_original_customer_regions (test_regional_consistency.RegionalConsistency.test_original_customer_regions) ... ok
+test_referenced_region_cannot_be_deleted (test_regional_consistency.RegionalConsistency.test_referenced_region_cannot_be_deleted) ... ok
+test_trailing_space_rejected (test_regional_consistency.RegionalConsistency.test_trailing_space_rejected) ... ok
+test_unknown_customer_region (test_regional_consistency.RegionalConsistency.test_unknown_customer_region) ... ok
+test_below_sold (test_reservation_integrity.ReservationIntegrity.test_below_sold) ... ok
+test_cancellation_preserves_sales (test_reservation_integrity.ReservationIntegrity.test_cancellation_preserves_sales) ... ok
+test_completion_after_handover (test_reservation_integrity.ReservationIntegrity.test_completion_after_handover) ... ok
+test_empty_completion (test_reservation_integrity.ReservationIntegrity.test_empty_completion) ... ok
+test_excessive_increase (test_reservation_integrity.ReservationIntegrity.test_excessive_increase) ... ok
+test_identity_and_deletion (test_reservation_integrity.ReservationIntegrity.test_identity_and_deletion) ... ok
+test_premature_completion (test_reservation_integrity.ReservationIntegrity.test_premature_completion) ... ok
+test_valid_increase (test_reservation_integrity.ReservationIntegrity.test_valid_increase) ... ok
+test_a1_baseline (test_sql_analyses.SQLAnalyses.test_a1_baseline) ... ok
+test_a2_baseline (test_sql_analyses.SQLAnalyses.test_a2_baseline) ... ok
+test_multiple_partial_sales (test_sql_analyses.SQLAnalyses.test_multiple_partial_sales) ... ok
+test_reconciliation (test_sql_analyses.SQLAnalyses.test_reconciliation) ... ok
+test_transfer_and_inactive_month (test_sql_analyses.SQLAnalyses.test_transfer_and_inactive_month) ... ok
+test_demo_reconciles (test_transaction_integrity.TransactionIntegrity.test_demo_reconciles) ... ok
+test_failed_dispatch_rolls_back_sale (test_transaction_integrity.TransactionIntegrity.test_failed_dispatch_rolls_back_sale) ... ok
+test_historical_updates_and_deletes (test_transaction_integrity.TransactionIntegrity.test_historical_updates_and_deletes) ... ok
+test_pre_receipt_disposal_not_flagged (test_transaction_integrity.TransactionIntegrity.test_pre_receipt_disposal_not_flagged) ... ok
+test_unmatched_disposal_detected (test_transaction_integrity.TransactionIntegrity.test_unmatched_disposal_detected) ... ok
+test_unmatched_sale_detected (test_transaction_integrity.TransactionIntegrity.test_unmatched_sale_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.353s
+
+OK
+GV5: 25 accepted at B-01. Boundary: 325 accepted, 326 rejected (Entsorgung wuerde reservierten Bestand verbrauchen).
+After rollback: 375 physical, 50 reserved, 325 free.
+PASS: scratch rebuild and shipped database agree. Five business cases and two SQL reports verified.
+STEP 2 PASSED: latest inspection, partial receipt, whole items and independently evidenced reuse

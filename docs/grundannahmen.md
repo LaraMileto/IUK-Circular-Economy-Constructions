@@ -25,10 +25,16 @@ Diese Datei unterscheidet Fallvorgaben, Modellentscheidungen und Grenzen. Sie is
 | G10 | SQLite als reproduzierbarer akademischer Prototyp; ISO-Datumsformat und chronologische Buchung als Workflowannahme. | Demonstriert relationale Integrität und SQL, nicht produktive Skalierbarkeit. Gleichzeitige Buchungen und gleichentags erfolgte Vorlagerentsorgung benötigen weitere Prüfung. | 4–6 |
 | G11 | Alle Datensätze und Wachstumsszenarien sind fiktiv. | Fünf Geschäftsvorfälle aus P2 und sechsmonatiges Szenario dienen der Funktionsprüfung; keine Marktprognose oder Investitionsfreigabe. | 4–6 |
 
+## Ergänzende Regeln zur Reservierung und Korrektur
+- Mengenänderungen aktiver Reservierungspositionen dürfen bereits verkaufte Mengen nicht unterschreiten. Erhöhungen setzen Freigabe und zusätzliche verfügbare Menge voraus.
+- Eine Reservierung wird erst abgeschlossen, wenn alle Positionen vollständig verkauft und übergeben wurden.
+- Stornierungen erfolgen auf Ebene der gesamten Reservierung. Bereits verbuchte Verkäufe bleiben erhalten; positionsbezogene Teilstornierungen liegen ausserhalb des Prototypumfangs. Eine stornierte oder abgeschlossene Reservierung wird nicht reaktiviert.
+- Fehlerhafte, noch nicht abgeschlossene Buchungen werden im aufrufenden Workflow zurückgesetzt. Bereits abgeschlossene Verkaufspositionen, Lagerbewegungen und Verwertungen bleiben unveränderlich; ein separates Storno- und Korrekturverfahren liegt ausserhalb des Prototypumfangs.
+
 ## Managementinformation
 A1: gebuchte monatliche Verkäufe und aktuell offene Reservierungen nach Kundenregion, Materialart und Einheit. Keine Messung unbefriedigter Nachfrage.
 A2: monatliche physische Lagerbewegungen und kumulierter Bestand nach Lagerregion, Lager, Materialart und Einheit. Keine direkte Messung von Kapazitätsauslastung oder Personalbedarf.
 P3 verbindet beide Perspektiven und leitet weiteren Informationsbedarf ab.
 
 ## Prüf- und Synchronisierungsstatus
-Die Änderungen auf improvement/final sind Arbeitsstand. Neue Tests wurden geschrieben, aber noch nicht ausgeführt; die SQLite-Datei, gespeicherte Ergebnisse, ER-/EPK-Diagramme und Präsentation sind noch nicht vollständig synchronisiert. Insbesondere sind Buchungsabweichungen keine universelle Commit-Sperre. Die Annahmen müssen bei der abschliessenden Prüfung mit den tatsächlich ausgeführten Ergebnissen abgeglichen werden. Aufgabe 7 bleibt eine persönliche Reflexion; diese Dokumentation ist kein Nachweis ausschliesslich eigener Entscheidungen.
+Die neuen Reservierungsregeln und Regressionstests befinden sich auf improvement/reservation-integrity. Ausführung und Neubau erfolgreich (51 Tests); Remote-Synchronisierung noch zu verifizieren. Buchungsabweichungen sind keine universelle Commit-Sperre.

@@ -1,0 +1,5 @@
+Created /tmp/final9/IUK-Circular-Economy-Constructions-improvement-reservation-integrity/database/zweitbau.sqlite
+Material | Physical | Open reservations | Available to promise
+Fenster | 0.0 | 0 | 0.0
+Backsteine | 375.0 | 50.0 | 325.0
+Integrity check: OK; foreign keys: OK

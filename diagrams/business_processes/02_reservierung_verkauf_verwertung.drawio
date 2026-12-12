@@ -299,7 +299,7 @@
         <mxCell id="2Bk" value="Kunde verzichtet auf&lt;br&gt;offene Menge" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="99.35" y="2007.85" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="2Bl" value="F4&lt;br&gt;Offene Reservierung&lt;br&gt;stornieren" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="2Bl" value="F4&lt;br&gt;Ganze Reservierung&lt;br&gt;stornieren" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="99.35" y="2101.35" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="2Bm" value="Offene Menge ist&lt;br&gt;freigegeben" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
@@ -311,13 +311,13 @@
         <mxCell id="2Cc" value="Übergabemenge bestätigt" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="296.25" y="2509.95" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="2Cd" value="F2&lt;br&gt;Verkauf und Abgang atomar&lt;br&gt;buchen, offenen Rest&lt;br&gt;ermitteln" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="2Cd" value="F2&lt;br&gt;Verkauf und Abgang&lt;br&gt;gemeinsam buchen, Rest&lt;br&gt;ermitteln" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="296.25" y="2603.45" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="2Cx" value="XOR" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.2;ellipse;fontStyle=1;">
           <mxGeometry as="geometry" x="373.25" y="2697.0" width="51.7" height="33.0" />
         </mxCell>
-        <mxCell id="2Ce" value="Auftrag vollständig&lt;br&gt;erfüllt" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
+        <mxCell id="2Ce" value="Alle Positionen&lt;br&gt;übergeben" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="65.25" y="2754.15" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="2Cf" value="F3&lt;br&gt;Reservierung abschliessen" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
@@ -338,10 +338,10 @@
         <mxCell id="2Cl" value="Buchung abgewiesen" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="527.25" y="2754.15" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="2Cm" value="F5&lt;br&gt;Übergabestatus und&lt;br&gt;Buchungsfehler klären †" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
+        <mxCell id="2Cm" value="F5&lt;br&gt;Offene Buchung&lt;br&gt;zurücksetzen; Fehler klären †" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#e4edff;strokeColor=#315b91;strokeWidth=1.2;rounded=1;arcSize=17;">
           <mxGeometry as="geometry" x="527.25" y="2847.65" width="205.7" height="69.3" />
         </mxCell>
-        <mxCell id="2Cn" value="Abweichung zur Korrektur&lt;br&gt;erfasst" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
+        <mxCell id="2Cn" value="Fehler zur externen&lt;br&gt;erfasst" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">
           <mxGeometry as="geometry" x="527.25" y="2941.15" width="205.7" height="69.3" />
         </mxCell>
         <mxCell id="2Da" value="Nachweis erhalten oder&lt;br&gt;Nachfasstermin erreicht" vertex="1" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontSize=14;fontFamily=Arial;fontColor=#192d39;fillColor=#fff0d1;strokeColor=#a96720;strokeWidth=1.2;shape=hexagon;perimeter=hexagonPerimeter2;size=0.10;">

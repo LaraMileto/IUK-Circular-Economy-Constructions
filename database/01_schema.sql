@@ -467,3 +467,53 @@ SELECT 'ENTSORGUNG_OHNE_ABGANG', v.verwertung_id, v.material_id
 FROM verwertung v WHERE v.art='ENTSORGUNG'
 AND NOT EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.verwertung_id=v.verwertung_id)
 AND EXISTS (SELECT 1 FROM lagerbewegung b WHERE b.material_id=v.material_id AND b.bewegungstyp='EINLAGERUNG' AND b.datum<=v.datum);
+
+
+-- Reservation amendments preserve identity and already booked sales.
+CREATE TRIGGER trg_reservierungsposition_identitaet BEFORE UPDATE OF res_position_id,reservierung_id,material_id ON reservierungsposition
+WHEN NEW.res_position_id<>OLD.res_position_id OR NEW.reservierung_id<>OLD.reservierung_id OR NEW.material_id<>OLD.material_id
+BEGIN
+ SELECT RAISE(ABORT,'Identitaet der Reservierungsposition ist unveraenderlich');
+END;
+CREATE TRIGGER trg_reservierungsmenge_update BEFORE UPDATE OF menge ON reservierungsposition
+WHEN NEW.menge<>OLD.menge
+BEGIN
+ SELECT CASE WHEN (SELECT einheit FROM materialposition WHERE material_id=NEW.material_id)='Stueck' AND NEW.menge<>CAST(NEW.menge AS INTEGER)
+ THEN RAISE(ABORT,'Stueckmengen muessen ganzzahlig sein') END;
+ SELECT CASE WHEN (SELECT status FROM reservierung WHERE reservierung_id=OLD.reservierung_id)<>'AKTIV'
+ THEN RAISE(ABORT,'Reservierung ist nicht aktiv') END;
+ SELECT CASE WHEN NEW.menge < COALESCE((SELECT SUM(menge) FROM verkaufsposition WHERE res_position_id=OLD.res_position_id),0)
+ THEN RAISE(ABORT,'Reservierungsmenge unterschreitet verkaufte Menge') END;
+ -- Reductions remain possible even if a later inspection or receipt creates a shortage.
+ SELECT CASE WHEN NEW.menge>OLD.menge AND (SELECT freigegeben FROM v_materialfreigabe WHERE material_id=OLD.material_id)=0
+ THEN RAISE(ABORT,'Material ist nicht fuer Reservierung freigegeben') END;
+ SELECT CASE WHEN NEW.menge>OLD.menge AND NEW.menge-OLD.menge >
+ (SELECT frei_verfuegbar FROM v_verfuegbarkeit WHERE material_id=OLD.material_id)+0.000001
+ THEN RAISE(ABORT,'Reservierungsmenge uebersteigt verfuegbaren Bestand') END;
+END;
+-- Completion requires every position to be fully sold AND handed over.
+CREATE TRIGGER trg_reservierung_abschluss_insert BEFORE INSERT ON reservierung
+WHEN NEW.status='ERLEDIGT'
+BEGIN
+ SELECT RAISE(ABORT,'Reservierung ohne erfuellte Positionen nicht abschliessbar');
+END;
+CREATE TRIGGER trg_reservierung_status BEFORE UPDATE OF status ON reservierung
+WHEN NEW.status<>OLD.status
+BEGIN
+ SELECT CASE WHEN OLD.status<>'AKTIV'
+ THEN RAISE(ABORT,'Abgeschlossene oder stornierte Reservierung ist endgueltig') END;
+ SELECT CASE WHEN NEW.status='ERLEDIGT' AND (
+ NOT EXISTS (SELECT 1 FROM reservierungsposition WHERE reservierung_id=OLD.reservierung_id)
+ OR EXISTS (SELECT 1 FROM reservierungsposition rp WHERE rp.reservierung_id=OLD.reservierung_id
+ AND ABS(rp.menge-COALESCE((SELECT SUM(b.menge) FROM verkaufsposition vp JOIN lagerbewegung b ON b.verk_position_id=vp.verk_position_id WHERE vp.res_position_id=rp.res_position_id),0))>0.000001))
+ THEN RAISE(ABORT,'Reservierung hat nicht uebergebene Restmengen') END;
+END;
+CREATE TRIGGER trg_reservierung_kunde BEFORE UPDATE OF kunde_id ON reservierung
+WHEN NEW.kunde_id<>OLD.kunde_id AND EXISTS (SELECT 1 FROM reservierungsposition WHERE reservierung_id=OLD.reservierung_id)
+BEGIN
+ SELECT RAISE(ABORT,'Kunde einer gebuchten Reservierung ist unveraenderlich');
+END;
+CREATE TRIGGER trg_reservierungsposition_delete BEFORE DELETE ON reservierungsposition
+BEGIN
+ SELECT RAISE(ABORT,'Reservierungsposition nicht loeschen; Reservierung stornieren');
+END;

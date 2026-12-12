@@ -1,5 +1,5 @@
 # Release-Kandidat – Artefaktmanifest
-Branch: improvement/reservation-integrity. Lokal vorbereitet; Remote-Upload nicht bestätigt.
+Branch: improvement/reservation-integrity. Remote-Dateiliste und Dateigrössen für alle 15 aufgeführten Artefakte am 12. Dezember 2026 über GitHub geprüft und bestätigt. Die SHA-256-Werte sind dokumentierte lokale Release-Hashes, nicht unabhängig anhand neu heruntergeladener Remote-Bytes nachgerechnet.
 | Pfad | Bytes | SHA-256 |
 |---|---:|---|
 | `README.md` | 20721 | `278c44b0a77a94f2af81515771869a6e30454c3a17de0929c5c4299b93d45500` |

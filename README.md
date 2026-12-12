@@ -174,7 +174,7 @@ python3 database/07_partner_interface_validation.py
 python3 database/08_growth_planning_validation.py
 ```
 
-The [local validation record](docs/runtime_validation.md) documents the previous 43-test baseline and the new local 51/51 regression result (0.353 s). The revised reservation rules protect quantity amendments, require complete physical handover before completion, and preserve booked sales on whole-reservation cancellation. Historical booking reversals remain outside scope. The new SQLite binary, PowerPoint and full validation log must be synchronized and verified before merging; the earlier upload manifest describes the previous release.
+The [local validation record](docs/runtime_validation.md) documents the previous 43-test baseline and the new local 51/51 regression result (0.353 s). The revised reservation rules protect quantity amendments, require complete physical handover before completion, and preserve booked sales on whole-reservation cancellation. Historical booking reversals remain outside scope. The new SQLite binary and PowerPoint must be synchronized and verified before merging. The [51-test local log](database/test_results/reservation_regression_local.txt) is uploaded and its Git blob hash matches the local original; the earlier upload manifest describes the previous release.
 
 ## 7. Five Business Transactions
 

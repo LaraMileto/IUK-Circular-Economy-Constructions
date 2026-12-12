@@ -14,6 +14,6 @@ PASS | Schema differences: 0
 PASS | Final booking reconciliation: []
 PASS | Final integrity: ('ok',)
 PASS | Final foreign keys: []
-PASS | Original SQLite SHA-256 unchanged: 56863644200a9e18947fd3ff453259936ea42569a4d6f295dfae5895fa39910b
+PASS | Original SQLite SHA-256 unchanged: 49a7da56b38885145e0afedeb67ac527e47db3c74c9ebccead4d7e0097b180a9
 PASS | Regionallager West: functional extensibility verified.
 Scope: functional test only; no load, concurrency or recovery testing.

@@ -53,6 +53,6 @@ A2 | month / region / warehouse / material / unit / receipt / sale / disposal / 
 2027-06 | Ostschweiz | Regionallager Ost | Backsteine | Stueck | 300.0 | 60.0 | 15.0 | 0 | 0 | 225.0 | 1340.0 | 9
 2027-06 | Westschweiz | Regionallager West | Backsteine | Stueck | 300.0 | 150.0 | 15.0 | 0 | 0 | 135.0 | 480.0 | 9
 2027-06 | Zentralschweiz | Regionallager Zentral | Backsteine | Stueck | 100.0 | 15.0 | 5.0 | 0 | 0 | 80.0 | 400.0 | 3
-PASS | Original SQLite SHA-256 unchanged: 56863644200a9e18947fd3ff453259936ea42569a4d6f295dfae5895fa39910b
+PASS | Original SQLite SHA-256 unchanged: 49a7da56b38885145e0afedeb67ac527e47db3c74c9ebccead4d7e0097b180a9
 PASS | Growth planning scenario verified.
 Scope: fictional demonstration only; no real demand, cost, capacity or staffing forecast.

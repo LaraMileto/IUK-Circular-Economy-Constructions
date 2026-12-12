@@ -174,7 +174,7 @@ python3 database/07_partner_interface_validation.py
 python3 database/08_growth_planning_validation.py
 ```
 
-The [local validation record](docs/runtime_validation.md) reports 43/43 regression tests passing, the original validation script passing, and all three architecture/growth scripts passing, including eight expected interface decisions. As of 9 December 2026, the validated SQLite binary, all six logs, both detailed ER exports, corrected simplified ER diagram and [final presentation](presentation/Zweitbau_CaseC_declaration_corrected.pptx) have been synchronized and verified by Git blob hashes against the local artifacts. The test results refer to the local execution; the remote hash check is not a new test run. Rebuild before testing the revised source. Consult the [upload manifest](docs/final_upload_manifest.md) for exact filenames and SHA-256 checksums.
+The [local validation record](docs/runtime_validation.md) documents the previous 43-test baseline and the new local 51/51 regression result (0.353 s). The revised reservation rules protect quantity amendments, require complete physical handover before completion, and preserve booked sales on whole-reservation cancellation. Historical booking reversals remain outside scope. The new SQLite binary, PowerPoint and full validation log must be synchronized and verified before merging; the earlier upload manifest describes the previous release.
 
 ## 7. Five Business Transactions
 
@@ -309,3 +309,5 @@ Developed as an individual case project for the course **Informations- und Kommu
 The Zweitbau business case and academic requirements originate from the course assignment *Cases-IKT-HS2026.pdf*.
 
 All company records and transactions used in the implementation are fictional and intended exclusively for educational purposes.
+### Reservation integrity (pending release)
+See [business assumptions](docs/grundannahmen.md), [ER integrity rules](docs/er_integritaet.md), and `database/test_reservation_integrity.py`. No changes to entities, attributes, foreign keys, GV1–GV5 or A1/A2. Final visual review and exact remote/local equivalence remain pending.

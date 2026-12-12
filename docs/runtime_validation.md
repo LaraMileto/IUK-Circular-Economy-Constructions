@@ -12,3 +12,11 @@ Lokaler Test des hochgeladenen improvement/final ZIP, nach zwei Korrekturen in t
 SHA-256 der lokal neu erzeugten SQLite-Datei: 56863644200a9e18947fd3ff453259936ea42569a4d6f295dfae5895fa39910b.
 
 Die lokale SQLite-Datei und neu erzeugte Logs müssen noch in GitHub übernommen werden. Keine Last-, Parallelitäts-, Sicherheits- oder Produktionsvalidierung. Fiktive Daten, keine Marktprognose.
+
+## Ergänzung: Reservierungsintegrität, 12. Dezember 2026
+Lokaler rekonstruierter Stand: 51 Regressionstests (43 bisherige + 8 neue), OK in 0.353 s. Der lokale Log bestätigt GV1–GV5, A1/A2, Entsorgungsgrenze 325/326 und Rollback. Die lokal erzeugte SQLite-Datei wurde erneut geöffnet: integrity_check ok, foreign_key_check leer; Charge 102: 375 physisch, 50 offen, 325 frei.
+
+SHA-256 SQLite: `20f652213328bf1ad9abc563f70c3591bb3e175d9d7d4f0646ce3ff66683aefe`.
+SHA-256 vollständiger lokaler Testlog: `f7a7c23c6e63626040079ec5d59255f6e3e6fe61705965615900078199adf13d`.
+
+Die exakte Übereinstimmung mit dem aktuellen GitHub-Quellstand und der Upload der neuen Binärdatei sowie des vollständigen Logs stehen aus. Die bisherigen Architektur- und Wachstumslogs sind historische Nachweise; keine neue Ausführung wird hier behauptet. Visuelle Restkorrekturen: Folie 5, P2/P3-Terminologie und SVG-Rendering.

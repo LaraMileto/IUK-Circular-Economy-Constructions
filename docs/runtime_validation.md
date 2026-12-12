@@ -19,4 +19,4 @@ Lokaler rekonstruierter Stand: 51 Regressionstests (43 bisherige + 8 neue), OK i
 SHA-256 SQLite: `20f652213328bf1ad9abc563f70c3591bb3e175d9d7d4f0646ce3ff66683aefe`.
 SHA-256 vollständiger lokaler Testlog: `f7a7c23c6e63626040079ec5d59255f6e3e6fe61705965615900078199adf13d`.
 
-Die exakte Übereinstimmung mit dem aktuellen GitHub-Quellstand und der Upload der neuen Binärdatei sowie des vollständigen Logs stehen aus. Die bisherigen Architektur- und Wachstumslogs sind historische Nachweise; keine neue Ausführung wird hier behauptet. Visuelle Restkorrekturen: Folie 5, P2/P3-Terminologie und SVG-Rendering.
+Die exakte Übereinstimmung mit dem aktuellen GitHub-Quellstand und der Upload der neuen Binärdatei stehen aus; der vollständige lokale Log liegt unter `database/test_results/reservation_regression_local.txt` (Git-Blob-Abgleich separat). Die bisherigen Architektur- und Wachstumslogs sind historische Nachweise; keine neue Ausführung wird hier behauptet. Visuelle Restkorrekturen: Folie 5, P2/P3-Terminologie und SVG-Rendering.
